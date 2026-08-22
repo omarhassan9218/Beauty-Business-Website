@@ -1,0 +1,190 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Choose Us Section</title>
+<link rel="stylesheet" href="../Css colors/Styles.css">
+<style>
+/* === WHY CHOOSE US SECTION === */
+.choose-section {
+padding: 80px 10%;
+text-align: center;
+background: var(--section-alt-bg);
+transition: var(--transition);
+}
+
+.choose-section h2 {
+font-size: 2.3rem;
+margin-bottom: 10px;
+color: var(--color-text);
+}
+
+.choose-section p.subtitle {
+font-size: 1rem;
+color: var(--color-text-light);
+margin-bottom: 60px;
+}
+
+/* Grid */
+.choose-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 30px;
+justify-content: center;
+align-items: stretch;
+}
+
+/* Card */
+.choose-card {
+background: var(--card-bg);
+border-radius: 16px;
+padding: 40px 25px;
+box-shadow: 0 8px 24px var(--card-shadow);
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+.choose-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Icon Container */
+.icon-box {
+width: 70px;
+height: 70px;
+border-radius: 50%;
+background: var(--color-primary);
+display: flex;
+justify-content: center;
+align-items: center;
+margin: 0 auto 20px auto;
+transition: background var(--transition);
+}
+
+.choose-card:hover .icon-box {
+background: var(--color-primary-dark);
+}
+
+.icon-box ion-icon {
+color: var(--btn-text);
+font-size: 30px;
+}
+
+/* Text */
+.choose-card h3 {
+font-size: 1.2rem;
+margin-bottom: 10px;
+color: var(--color-text);
+}
+
+.choose-card p {
+color: var(--color-text-light);
+font-size: 0.95rem;
+line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+.choose-section {
+padding: 60px 8%;
+}
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] .choose-section {
+background: var(--section-alt-bg);
+color: var(--color-text);
+}
+[data-theme="dark"] .choose-card {
+background: var(--card-bg);
+box-shadow: 0 8px 24px var(--card-shadow);
+}
+[data-theme="dark"] .choose-card:hover .icon-box {
+background: var(--color-primary-dark);
+}
+[data-theme="dark"] .icon-box {
+background: var(--color-primary);
+}
+[data-theme="dark"] .choose-card h3 {
+color: var(--color-text);
+}
+[data-theme="dark"] .choose-card p {
+color: var(--color-text-light);
+}
+[data-theme="dark"] .icon-box ion-icon {
+color: var(--btn-text);
+}
+
+</style>
+</head>
+<body>
+
+  <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+
+<section class="choose-section" id="why-choose-us">
+  <h2>Why Choose Us</h2>
+  <p class="subtitle">We stand out by combining innovation, quality, and customer satisfaction in every solution we deliver.</p>
+
+  <div class="choose-grid">
+
+    <div class="choose-card">
+      <div class="icon-box">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </div>
+      <h3>Strong Security</h3>
+      <p>Your data and systems are protected with top-grade encryption and continuous monitoring for maximum safety.</p>
+    </div>
+
+    <div class="choose-card">
+      <div class="icon-box">
+        <ion-icon name="people-outline"></ion-icon>
+      </div>
+      <h3>Expert Team</h3>
+      <p>Our team of skilled developers, analysts, and designers ensures your project is handled with professionalism and care.</p>
+    </div>
+
+    <div class="choose-card">
+      <div class="icon-box">
+        <ion-icon name="speedometer-outline"></ion-icon>
+      </div>
+      <h3>High Performance</h3>
+      <p>We deliver optimized systems that are fast, reliable, and scalable to handle growth efficiently.</p>
+    </div>
+
+    <div class="choose-card">
+      <div class="icon-box">
+        <ion-icon name="sparkles-outline"></ion-icon>
+      </div>
+      <h3>Modern Design</h3>
+      <p>Clean, elegant, and user-friendly designs that create seamless digital experiences for your users.</p>
+    </div>
+
+    <div class="choose-card">
+      <div class="icon-box">
+        <ion-icon name="cash-outline"></ion-icon>
+      </div>
+      <h3>Affordable Pricing</h3>
+      <p>We provide premium-quality solutions at cost-effective rates that fit both startups and large enterprises.</p>
+    </div>
+
+    <div class="choose-card">
+      <div class="icon-box">
+        <ion-icon name="happy-outline"></ion-icon>
+      </div>
+      <h3>Client Satisfaction</h3>
+      <p>Our clients are at the heart of every project — we aim to exceed expectations through clear communication and results.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Ionicons -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<script src='../Js/Script.js'></script>
+
+</body>
+</html>

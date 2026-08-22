@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Services Section</title>
+<link rel="stylesheet" href="../Css colors/Styles.css">
+<style>
+/* ===== Services Section ===== */
+.services-section {
+padding: 80px 10%;
+background: var(--color-card-bg);
+text-align: center;
+transition: var(--transition);
+}
+
+.services-section h2 {
+font-size: 2.2rem;
+margin-bottom: 10px;
+color: var(--color-text);
+transition: var(--transition);
+}
+
+.services-section p {
+color: var(--color-text-light);
+font-size: 1rem;
+margin-bottom: 50px;
+transition: var(--transition);
+}
+
+/* Grid */
+.services-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 30px;
+}
+
+/* Card */
+.service-card {
+background: var(--card-bg);
+padding: 0;
+border-radius: 16px;
+box-shadow: 0 6px 20px var(--card-shadow);
+transition: var(--transition);
+text-align: center;
+overflow: hidden;
+}
+.service-card:hover {
+transform: translateY(-10px);
+box-shadow: 0 10px 30px var(--card-shadow);
+}
+.service-card img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+}
+.service-content {
+padding: 28px 24px 30px;
+}
+.service-card h3 {
+font-size: 1.2rem;
+margin-bottom: 10px;
+color: var(--color-text);
+}
+.service-card p {
+color: var(--color-text-light);
+font-size: 0.95rem;
+line-height: 1.6;
+margin-bottom: 18px;
+}
+.service-btn {
+display: inline-block;
+background: var(--btn-secondary-bg);
+color: var(--btn-text);
+padding: 10px 22px;
+border-radius: 8px;
+text-decoration: none;
+font-weight: 600;
+transition: var(--transition);
+}
+.service-btn:hover {
+background: var(--btn-secondary-hover);
+}
+
+/* CTA Button */
+.services-cta {
+margin-top: 50px;
+}
+.services-cta a {
+background: var(--btn-secondary-bg);
+color: var(--btn-text);
+padding: 14px 30px;
+border-radius: 8px;
+text-decoration: none;
+font-weight: 600;
+transition: var(--transition);
+}
+.services-cta a:hover {
+background: var(--btn-secondary-hover);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+.services-section {
+padding: 60px 8%;
+}
+}
+
+/* ===== Dark Mode ===== */
+[data-theme="dark"] .services-section {
+background: var(--card-bg);
+}
+
+[data-theme="dark"] .services-section h2,
+[data-theme="dark"] .service-card h3 {
+color: var(--color-text);
+}
+
+[data-theme="dark"] .services-section p,
+[data-theme="dark"] .service-card p {
+color: var(--color-text-light);
+}
+
+[data-theme="dark"] .service-card {
+background: var(--card-bg);
+box-shadow: 0 6px 20px var(--card-shadow);
+}
+
+[data-theme="dark"] .service-card:hover {
+box-shadow: 0 10px 30px var(--card-shadow);
+}
+
+[data-theme="dark"] .services-cta a {
+background: var(--btn-secondary-bg);
+color: var(--btn-text);
+}
+
+[data-theme="dark"] .services-cta a:hover {
+background: var(--btn-secondary-hover);
+}
+
+</style>
+</head>
+<body>
+
+<section class="services-section" id="services">
+  <h2>Our Services</h2>
+  <p>We offer a wide range of digital solutions designed to help your business grow efficiently and securely.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="Resources/Images/Carousel/img1.jpg" alt="Software development">
+      <div class="service-content">
+        <h3>Software Development</h3>
+        <p>We build scalable and user-friendly web applications tailored to meet your business needs using the latest technologies.</p>
+        <a class="service-btn" href="#contact">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="Resources/Images/Carousel/img2.jpg" alt="Cybersecurity solutions">
+      <div class="service-content">
+        <h3>Cybersecurity Solutions</h3>
+        <p>We provide strong security measures to protect your digital assets, systems, and user data from potential threats.</p>
+        <a class="service-btn" href="#contact">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="Resources/Images/Carousel/img3.jpg" alt="Cloud and server hosting">
+      <div class="service-content">
+        <h3>Cloud & Server Hosting</h3>
+        <p>Reliable and secure hosting solutions that keep your systems online and running smoothly with minimal downtime.</p>
+        <a class="service-btn" href="#contact">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="Resources/Images/Carousel/img4.jpg" alt="IT consulting">
+      <div class="service-content">
+        <h3>IT Consulting</h3>
+        <p>We help organizations plan and execute effective IT strategies that align technology with business objectives.</p>
+        <a class="service-btn" href="#contact">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="Resources/Images/Carousel/img1.jpg" alt="Document management systems">
+      <div class="service-content">
+        <h3>Document Management Systems</h3>
+        <p>Digitize and organize your office documents for easy access, retrieval, and secure management across teams.</p>
+        <a class="service-btn" href="#contact">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="Resources/Images/Carousel/img2.jpg" alt="Data analytics and reporting">
+      <div class="service-content">
+        <h3>Data Analytics & Reporting</h3>
+        <p>Gain valuable insights from your data to improve decision-making and drive measurable business outcomes.</p>
+        <a class="service-btn" href="#contact">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="services-cta">
+    <a href="#contact">Book Now</a>
+  </div>
+</section>
+
+</body>
+</html>

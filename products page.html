@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Art by Leyla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/Styles.css">
+  <link rel="stylesheet" href="Css/main.css">
+  <link rel="stylesheet" href="Library/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: var(--transition);
+    }
+
+    .page {
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(37, 99, 235, 0.16), transparent 60%),
+        radial-gradient(900px 400px at 90% 10%, rgba(16, 185, 129, 0.18), transparent 55%),
+        var(--color-bg);
+    }
+
+    .header {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 20px 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--color-text-light);
+      margin-bottom: 10px;
+    }
+
+    .header-title {
+      font-size: 2.6rem;
+      margin: 0 0 8px;
+      font-family: "Playfair Display", "Poppins", serif;
+    }
+
+    .header-subtitle {
+      color: var(--color-text-light);
+      margin: 0 0 24px;
+      max-width: 720px;
+    }
+
+    .header-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-wrap input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-size: 1rem;
+      color: var(--color-text);
+      outline: none;
+    }
+
+    .search-hint {
+      color: var(--color-text-light);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+    }
+
+    .cart-badge {
+      background: var(--color-primary);
+      color: var(--btn-text);
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .toolbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-group button {
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      background: var(--color-card-bg);
+      color: var(--color-primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .filter-group button.active,
+    .filter-group button:hover {
+      background: var(--color-primary);
+      color: var(--btn-text);
+    }
+
+    .results-meta {
+      color: var(--color-text-light);
+      font-size: 0.95rem;
+    }
+
+    .products-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      justify-items: center;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px var(--card-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 340px;
+      content-visibility: auto;
+      contain-intrinsic-size: 320px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px var(--card-shadow);
+    }
+
+    .product-media {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.06);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--gradient-accent);
+      color: var(--btn-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .product-info {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .product-desc {
+      color: var(--color-text-light);
+      font-size: 0.92rem;
+      margin: 0;
+      min-height: 42px;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 1.1rem;
+    }
+
+    .rating {
+      color: #facc15;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .cta-btn,
+    .add-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .cta-btn {
+      background: var(--btn-primary-bg);
+      color: var(--btn-text);
+    }
+
+    .cta-btn:hover {
+      background: var(--btn-primary-hover);
+    }
+
+    .add-btn {
+      background: var(--gradient-accent);
+      color: var(--btn-text);
+    }
+
+    .add-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .load-more {
+      margin: 40px auto 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .load-more button {
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gradient-button);
+      color: var(--btn-text);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+
+    .load-more button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--color-text-light);
+      display: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 24px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border-radius: 18px;
+      max-width: 980px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.1fr);
+    }
+
+    .modal-gallery {
+      position: relative;
+      background: var(--section-alt-bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-main-image {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    .gallery-controls {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .gallery-controls button {
+      pointer-events: auto;
+      border: none;
+      background: rgba(17, 24, 39, 0.5);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      margin: 0 14px;
+      cursor: pointer;
+    }
+
+    .modal-thumbs {
+      display: flex;
+      gap: 10px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    .modal-thumbs img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .modal-thumbs img.active {
+      border-color: var(--color-primary);
+    }
+
+    .modal-details {
+      padding: 28px 26px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+    }
+
+    .modal-price {
+      font-size: 1.5rem;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .modal-desc {
+      color: var(--color-text-light);
+      margin: 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .meta-item {
+      background: var(--section-alt-bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions button,
+    .modal-actions a {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .modal-actions .buy-btn {
+      background: var(--gradient-button);
+      color: var(--btn-text);
+    }
+
+    .modal-actions .cart-btn {
+      background: var(--gradient-accent);
+      color: var(--btn-text);
+    }
+
+    .close-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-text-light);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .header-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-card {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-main-image {
+        height: 320px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-title {
+        font-size: 2rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-actions">
+    <a class="whatsapp-fab" href="https://wa.me/254712345678" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a class="cart-fab" href="cart.html" aria-label="Open cart">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge">3</span>
+    </a>
+    <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+  </div>
+
+  <header class="navbar">
+    <div class="logo-container">
+      <img src="Resources/Images/Logo/Women Logo, Spa Logo, Salon Logo, Beauty Logo PNG and Vector with Transparent Background for Free Download.jpg" alt="Brand Logo" />
+      <h1>Art By Leyla</h1>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+
+    <nav class="nav-links" id="nav-links">
+      <ul>
+       <li ><a  href="index.html">Home</a></li>
+        <li><a href="about page.html">About us</a></li>
+        <li><a  href="services page.html">Services</a></li>
+        <li><a id="active-class" href="products page.html">Products</a></li>
+        <li><a href="eventpage3.html">Events</a></li>
+        <li><a href="gallery page.html">Gallery</a></li>
+        <li><a href="contact us page.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="info-bar">
+    <div class="info-bar-inner">
+      <div class="info-item"><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</div>
+      <div class="info-item"><i class="fa-solid fa-phone"></i> +254 712 345 678</div>
+      <div class="info-item"><i class="fa-brands fa-whatsapp"></i> WhatsApp: +254 712 345 678</div>
+      <a class="info-cta" href="https://wa.me/254712345678">Book on WhatsApp</a>
+    </div>
+  </section>
+
+  <div class="page">
+    <header class="header">
+      <div class="eyebrow">Art by Leyla</div>
+      <h1 class="header-title">Shop beauty essentials curated for ladies</h1>
+      <p class="header-subtitle">Discover perfumes, skincare, accessories, and henna supplies — all carefully selected to match your style.</p>
+      <div class="header-actions">
+        <label class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Search products by name, category, or keyword">
+          <span class="search-hint">Press Enter</span>
+        </label>
+        <div class="cart-pill">
+          <span>Cart</span>
+          <span class="cart-badge">0</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="filter-group" id="filterGroup">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="perfume">Perfumes</button>
+        <button data-filter="skincare">Skincare</button>
+        <button data-filter="accessories">Accessories</button>
+        <button data-filter="haircare">Haircare</button>
+        <button data-filter="henna">Henna</button>
+      </div>
+      <div class="results-meta" id="resultsMeta">Showing 0 items</div>
+    </section>
+
+    <section class="products-wrap">
+      <div class="products-grid" id="productsGrid">
+        <article class="product-card" data-category="perfume" data-title="Floral Mist Perfume" data-description="Soft, feminine fragrance with lasting notes for everyday wear." data-price="KSh 2,500" data-rating="4.8" data-stock="In stock" data-sku="PM-101" data-shipping="Ships today" data-images="Resources/Images/Perfumes/jessica-weiller-So4eFi-d1nc-unsplash.jpg|Resources/Images/Perfumes/karly-jones-4i9ef6xU738-unsplash.jpg|Resources/Images/Perfumes/laura-chouette-4sKdeIMiFEI-unsplash.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/Perfumes/jessica-weiller-So4eFi-d1nc-unsplash.jpg" alt="Floral Mist Perfume">
+            <span class="product-badge">Top Pick</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Floral Mist Perfume</h3>
+            <p class="product-desc">Soft, feminine fragrance with lasting notes for everyday wear.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 2,500</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="perfume" data-title="Amber Glow Perfume" data-description="Warm amber scent with a touch of vanilla for a confident finish." data-price="KSh 2,900" data-rating="4.7" data-stock="In stock" data-sku="PM-102" data-shipping="Ships today" data-images="Resources/Images/Perfumes/karly-jones-4i9ef6xU738-unsplash.jpg|Resources/Images/Perfumes/laura-chouette-4sKdeIMiFEI-unsplash.jpg|Resources/Images/Perfumes/jessica-weiller-So4eFi-d1nc-unsplash.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/Perfumes/karly-jones-4i9ef6xU738-unsplash.jpg" alt="Amber Glow Perfume">
+            <span class="product-badge">New</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Amber Glow Perfume</h3>
+            <p class="product-desc">Warm amber scent with a touch of vanilla for a confident finish.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 2,900</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="perfume" data-title="Fresh Cotton Mist" data-description="Clean, light scent that stays fresh from day to night." data-price="KSh 2,200" data-rating="4.6" data-stock="In stock" data-sku="PM-103" data-shipping="Ships tomorrow" data-images="Resources/Images/Perfumes/laura-chouette-4sKdeIMiFEI-unsplash.jpg|Resources/Images/Perfumes/jessica-weiller-So4eFi-d1nc-unsplash.jpg|Resources/Images/Perfumes/karly-jones-4i9ef6xU738-unsplash.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/Perfumes/laura-chouette-4sKdeIMiFEI-unsplash.jpg" alt="Fresh Cotton Mist">
+            <span class="product-badge">Best Seller</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Fresh Cotton Mist</h3>
+            <p class="product-desc">Clean, light scent that stays fresh from day to night.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 2,200</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="skincare" data-title="Glow Repair Serum" data-description="Hydrating serum for a smooth, radiant finish." data-price="KSh 1,800" data-rating="4.7" data-stock="In stock" data-sku="SK-201" data-shipping="Ships today" data-images="Resources/Images/SkinCareProducts/pexels-fotometrozero-30911662.jpg|Resources/Images/SkinCareProducts/pexels-fotometrozero-30911662.jpg|Resources/Images/SkinCareProducts/pexels-fotometrozero-30911662.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/SkinCareProducts/pexels-mearlywan-307951439-15569140.jpg" alt="Glow Repair Serum">
+            <span class="product-badge">Glow</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Glow Repair Serum</h3>
+            <p class="product-desc">Hydrating serum for a smooth, radiant finish.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 1,800</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-category="skincare" data-title="Daily Radiance Cleanser" data-description="Gentle cleanser for everyday freshness and glow." data-price="KSh 1,200" data-rating="4.5" data-stock="In stock" data-sku="SK-202" data-shipping="Ships tomorrow" data-images="Resources/Images/SkinCareProducts/pexels-fotometrozero-30911662.jpg|Resources/Images/SkinCareProducts/pexels-fotometrozero-30911662.jpg|Resources/Images/SkinCareProducts/pexels-fotometrozero-30911662.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/SkinCareProducts/pexels-fotometrozero-30911662.jpg" alt="Daily Radiance Cleanser">
+            <span class="product-badge">Daily</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Daily Radiance Cleanser</h3>
+            <p class="product-desc">Gentle cleanser for everyday freshness and glow.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 1,200</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="accessories" data-title="Bridal Accessory Set" data-description="Elegant accessories to complete your wedding look." data-price="KSh 3,200" data-rating="4.6" data-stock="Limited" data-sku="AC-301" data-shipping="Ships in 48h" data-images="Resources/Images/WomenFashion/naseebo-79UYX-gxO3A-unsplash.jpg|Resources/Images/Jewellary/pexels-ayush-phillip-1415203-2732096.jpg|Resources/Images/WomenFashion/naseebo-79UYX-gxO3A-unsplash.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/WomenFashion/naseebo-79UYX-gxO3A-unsplash.jpg" alt="Bridal Accessory Set">
+            <span class="product-badge">Limited</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Bridal Accessory Set</h3>
+            <p class="product-desc">Elegant accessories to complete your wedding look.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 3,200</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="accessories" data-title="Minimal Gold Earrings" data-description="Lightweight, elegant earrings for daily wear." data-price="KSh 950" data-rating="4.5" data-stock="In stock" data-sku="AC-302" data-shipping="Ships tomorrow" data-images="Resources/Images/Jewellary/pexels-ayush-phillip-1415203-2732096.jpg|Resources/Images/WomenFashion/naseebo-79UYX-gxO3A-unsplash.jpg|Resources/Images/Jewellary/pexels-ayush-phillip-1415203-2732096.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/Jewellary/pexels-ayush-phillip-1415203-2732096.jpg" alt="Minimal Gold Earrings">
+            <span class="product-badge">Gift</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Minimal Gold Earrings</h3>
+            <p class="product-desc">Lightweight, elegant earrings for daily wear.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 950</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="haircare" data-title="Silk Shine Hair Oil" data-description="Nourishing oil for soft, glossy hair." data-price="KSh 1,400" data-rating="4.6" data-stock="In stock" data-sku="HC-401" data-shipping="Ships today" data-images="Resources/Images/Salon/sergio-guardiola-herrador-EU0nTbr0Uhk-unsplash.jpg|Resources/Images/Salon/david-trinks-CbyN1eWQyS8-unsplash.jpg|Resources/Images/Salon/sergio-guardiola-herrador-EU0nTbr0Uhk-unsplash.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/Salon/sergio-guardiola-herrador-EU0nTbr0Uhk-unsplash.jpg" alt="Silk Shine Hair Oil">
+            <span class="product-badge">Salon</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Silk Shine Hair Oil</h3>
+            <p class="product-desc">Nourishing oil for soft, glossy hair.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 1,400</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="haircare" data-title="Curl Revival Mask" data-description="Deep conditioning mask for defined, healthy curls." data-price="KSh 1,650" data-rating="4.4" data-stock="In stock" data-sku="HC-402" data-shipping="Ships in 48h" data-images="Resources/Images/SkinCareProducts/cierra-henderson-LWIQp-0_b98-unsplash.jpg|Resources/Images/Salon/sergio-guardiola-herrador-EU0nTbr0Uhk-unsplash.jpg|Resources/Images/Salon/david-trinks-CbyN1eWQyS8-unsplash.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/SkinCareProducts/cierra-henderson-LWIQp-0_b98-unsplash.jpg" alt="Curl Revival Mask">
+            <span class="product-badge">Care</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Curl Revival Mask</h3>
+            <p class="product-desc">Deep conditioning mask for defined, healthy curls.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 1,650</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="henna" data-title="Premium Henna Cones (Pack)" data-description="Rich color cones with smooth flow for clean designs." data-price="KSh 850" data-rating="4.7" data-stock="In stock" data-sku="HN-501" data-shipping="Ships today" data-images="Resources/Images/Hennah/ike-ellyana-L8OJHDdH5rk-unsplash.jpg|Resources/Images/Hennah/masih-tahmasby-IJVBrWvmcUI-unsplash.jpg|Resources/Images/Hennah/ike-ellyana-L8OJHDdH5rk-unsplash.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/Hennah/ike-ellyana-L8OJHDdH5rk-unsplash.jpg" alt="Premium Henna Cones">
+            <span class="product-badge">Artist Pick</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Premium Henna Cones (Pack)</h3>
+            <p class="product-desc">Rich color cones with smooth flow for clean designs.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 850</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="henna" data-title="Henna Practice Kit" data-description="Starter kit with cones and practice cards for beginners." data-price="KSh 1,200" data-rating="4.5" data-stock="In stock" data-sku="HN-502" data-shipping="Ships tomorrow" data-images="Resources/Images/Hennah/masih-tahmasby-IJVBrWvmcUI-unsplash.jpg|Resources/Images/Hennah/ike-ellyana-L8OJHDdH5rk-unsplash.jpg|Resources/Images/Hennah/masih-tahmasby-IJVBrWvmcUI-unsplash.jpg">
+          <div class="product-media">
+            <img class="product-image" loading="lazy" decoding="async" src="Resources/Images/Hennah/masih-tahmasby-IJVBrWvmcUI-unsplash.jpg" alt="Henna Practice Kit">
+            <span class="product-badge">Starter</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Henna Practice Kit</h3>
+            <p class="product-desc">Starter kit with cones and practice cards for beginners.</p>
+            <div class="product-meta">
+              <span class="product-price">KSh 1,200</span>
+              <span class="rating">★★★★☆</span>
+            </div>
+            <div class="product-actions">
+              <a href="#" class="cta-btn">View Details</a>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-state" id="emptyState">No products match your search. Try a different keyword or filter.</div>
+
+      <div class="load-more">
+        <button id="loadMoreBtn" type="button">Load More</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-gallery">
+        <img id="modalMainImage" class="modal-main-image" src="" alt="Product image" decoding="async">
+        <div class="gallery-controls">
+          <button type="button" id="prevImage">&#8249;</button>
+          <button type="button" id="nextImage">&#8250;</button>
+        </div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-details">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="rating" id="modalRating"></div>
+          </div>
+          <button class="close-btn" type="button" id="closeModal">Close</button>
+        </div>
+        <div class="modal-price" id="modalPrice"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="meta-grid">
+          <div class="meta-item">Category: <span id="modalCategory"></span></div>
+          <div class="meta-item">SKU: <span id="modalSku"></span></div>
+          <div class="meta-item">Stock: <span id="modalStock"></span></div>
+          <div class="meta-item">Shipping: <span id="modalShipping"></span></div>
+        </div>
+        <div class="modal-actions">
+          <a class="buy-btn" href="#">Buy Now</a>
+          <button class="cart-btn" type="button" id="modalAddBtn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-column">
+      <h3>About Our Company</h3>
+      <p>
+        Art by Leyla is a beauty spot in Nakuru offering henna design, salon services,
+        training classes, and quality products for ladies.
+      </p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about page.html">About</a>
+        <a href="services page.html">Services</a>
+        <a href="products page.html">Products</a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Contact Info</h3>
+      <div class="footer-contact">
+        <p><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</p>
+        <p><i class="fa-solid fa-phone"></i> +254 712 345 678</p>
+        <p><i class="fa-regular fa-envelope"></i> info@Artbyleyla.com</p>
+        <p><i class="fa-regular fa-clock"></i> Mon - Sat: 8:00 AM - 7:00 PM</p>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Subscribe</h3>
+      <p>Stay updated with our latest news, classes, and offers.</p>
+      <div class="footer-subscribe">
+        <input type="email" placeholder="Enter your email" required>
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    &copy; <span id="year"></span> Art by Leyla. All Rights Reserved.
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const dropdowns = document.querySelectorAll(".dropdown");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      menuToggle.textContent = navLinks.classList.contains("active") ? "×" : "☰";
+    });
+
+    dropdowns.forEach((drop) => {
+      drop.addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          drop.classList.toggle("active");
+        }
+      });
+    });
+  </script>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const currentTheme = localStorage.getItem("theme") || "light";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    themeToggle.textContent = currentTheme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+    themeToggle.addEventListener("click", () => {
+      const newTheme =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? "light"
+          : "dark";
+      document.documentElement.setAttribute("data-theme", newTheme);
+      localStorage.setItem("theme", newTheme);
+      themeToggle.textContent = newTheme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+
+    const filterGroup = document.getElementById("filterGroup");
+    const searchInput = document.getElementById("searchInput");
+    const productsGrid = document.getElementById("productsGrid");
+    const productCards = Array.from(document.querySelectorAll(".product-card"));
+    const resultsMeta = document.getElementById("resultsMeta");
+    const emptyState = document.getElementById("emptyState");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const initialLimit = 8;
+    let currentLimit = initialLimit;
+    let activeFilter = "all";
+
+    const applyFilters = () => {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = productCards.filter(card => {
+        const category = card.dataset.category;
+        const title = card.dataset.title.toLowerCase();
+        const description = card.dataset.description.toLowerCase();
+        const matchesFilter = activeFilter === "all" || category === activeFilter;
+        const matchesQuery = !query || title.includes(query) || description.includes(query) || category.includes(query);
+        return matchesFilter && matchesQuery;
+      });
+
+      productCards.forEach(card => card.style.display = "none");
+      filtered.slice(0, currentLimit).forEach(card => card.style.display = "flex");
+
+      resultsMeta.textContent = `Showing ${Math.min(filtered.length, currentLimit)} of ${filtered.length} items`;
+      emptyState.style.display = filtered.length === 0 ? "block" : "none";
+      loadMoreBtn.style.display = filtered.length > currentLimit ? "inline-flex" : "none";
+    };
+
+    filterGroup.addEventListener("click", e => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      filterGroup.querySelector(".active").classList.remove("active");
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      currentLimit = initialLimit;
+      applyFilters();
+    });
+
+    const debounce = (fn, delay = 150) => {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+      };
+    };
+
+    searchInput.addEventListener("input", debounce(() => {
+      currentLimit = initialLimit;
+      applyFilters();
+    }));
+
+    loadMoreBtn.addEventListener("click", () => {
+      currentLimit += 4;
+      applyFilters();
+    });
+
+    applyFilters();
+
+    const modal = document.getElementById("productModal");
+    const modalMainImage = document.getElementById("modalMainImage");
+    const modalThumbs = document.getElementById("modalThumbs");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalSku = document.getElementById("modalSku");
+    const modalStock = document.getElementById("modalStock");
+    const modalShipping = document.getElementById("modalShipping");
+    const modalRating = document.getElementById("modalRating");
+    const closeModal = document.getElementById("closeModal");
+    const prevImage = document.getElementById("prevImage");
+    const nextImage = document.getElementById("nextImage");
+    const modalAddBtn = document.getElementById("modalAddBtn");
+    let activeImages = [];
+    let activeIndex = 0;
+    let activeCard = null;
+
+    const setActiveImage = index => {
+      if (!activeImages.length) return;
+      activeIndex = (index + activeImages.length) % activeImages.length;
+      modalMainImage.src = activeImages[activeIndex];
+      Array.from(modalThumbs.children).forEach((thumb, i) => {
+        thumb.classList.toggle("active", i === activeIndex);
+      });
+    };
+
+    const openModal = card => {
+      activeCard = card;
+      activeImages = card.dataset.images.split("|");
+      modalThumbs.innerHTML = "";
+      activeImages.forEach((src, i) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = card.dataset.title + " preview";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("click", () => setActiveImage(i));
+        modalThumbs.appendChild(img);
+      });
+      setActiveImage(0);
+
+      modalTitle.textContent = card.dataset.title;
+      modalPrice.textContent = card.dataset.price;
+      modalDesc.textContent = card.dataset.description;
+      modalCategory.textContent = card.dataset.category;
+      modalSku.textContent = card.dataset.sku;
+      modalStock.textContent = card.dataset.stock;
+      modalShipping.textContent = card.dataset.shipping;
+      modalRating.textContent = "Rating: " + card.dataset.rating + " / 5";
+
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+    };
+
+    productsGrid.addEventListener("click", e => {
+      const viewBtn = e.target.closest(".cta-btn");
+      if (viewBtn) {
+        e.preventDefault();
+        const card = viewBtn.closest(".product-card");
+        if (card) openModal(card);
+        return;
+      }
+
+      const addBtn = e.target.closest(".add-btn");
+      if (addBtn) {
+        e.preventDefault();
+        const card = addBtn.closest(".product-card");
+        addToCart(card);
+      }
+    });
+
+    const closeModalHandler = () => {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+    };
+
+    closeModal.addEventListener("click", closeModalHandler);
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModalHandler();
+    });
+
+    prevImage.addEventListener("click", () => setActiveImage(activeIndex - 1));
+    nextImage.addEventListener("click", () => setActiveImage(activeIndex + 1));
+
+    let touchStartX = 0;
+    modalMainImage.addEventListener("touchstart", e => {
+      touchStartX = e.touches[0].clientX;
+    });
+
+    modalMainImage.addEventListener("touchend", e => {
+      const touchEndX = e.changedTouches[0].clientX;
+      const delta = touchEndX - touchStartX;
+      if (Math.abs(delta) > 40) {
+        if (delta > 0) {
+          setActiveImage(activeIndex - 1);
+        } else {
+          setActiveImage(activeIndex + 1);
+        }
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!modal.classList.contains("active")) return;
+      if (e.key === "Escape") closeModalHandler();
+      if (e.key === "ArrowLeft") setActiveImage(activeIndex - 1);
+      if (e.key === "ArrowRight") setActiveImage(activeIndex + 1);
+    });
+
+    const CART_KEY = "scyber_cart";
+
+    const parsePrice = priceText => {
+      const num = Number(String(priceText).replace(/[^0-9.]/g, ""));
+      return Number.isFinite(num) ? num : 0;
+    };
+
+    const getCart = () => {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const saveCart = items => {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+      updateCartBadge(items);
+    };
+
+    const updateCartBadge = items => {
+      document.querySelectorAll(".cart-badge").forEach(badge => {
+        const count = items.reduce((sum, item) => sum + (item.qty || 0), 0);
+        badge.textContent = count;
+      });
+    };
+
+    const addToCart = card => {
+      if (!card) return;
+      const item = {
+        id: card.dataset.sku,
+        name: card.dataset.title,
+        description: card.dataset.description,
+        category: card.dataset.category,
+        image: card.dataset.images.split("|")[0],
+        priceDisplay: card.dataset.price,
+        priceValue: parsePrice(card.dataset.price),
+        qty: 1
+      };
+
+      const cart = getCart();
+      const existing = cart.find(p => p.id === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push(item);
+      }
+      saveCart(cart);
+    };
+
+    modalAddBtn.addEventListener("click", () => {
+      addToCart(activeCard);
+      closeModalHandler();
+    });
+
+    updateCartBadge(getCart());
+  </script>
+  <script src="Js/Script.js"></script>
+</body>
+</html>

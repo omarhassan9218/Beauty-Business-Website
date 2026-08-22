@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Page</title>
+<link rel="stylesheet" href="../Css colors/Styles.css">
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: var(--transition);
+}
+
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(37, 99, 235, 0.16), transparent 60%),
+    radial-gradient(900px 400px at 90% 10%, rgba(16, 185, 129, 0.18), transparent 55%),
+    var(--color-bg);
+}
+
+.header {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 20px 24px;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-text-light);
+  margin-bottom: 10px;
+}
+
+.header-title {
+  font-size: 2.6rem;
+  margin: 0 0 8px;
+}
+
+.header-subtitle {
+  color: var(--color-text-light);
+  margin: 0 0 24px;
+  max-width: 720px;
+}
+
+.header-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 10px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-wrap input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 1rem;
+  color: var(--color-text);
+  outline: none;
+}
+
+.search-hint {
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.cart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+.cart-badge {
+  background: var(--color-primary);
+  color: var(--btn-text);
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  min-width: 24px;
+  text-align: center;
+}
+
+.toolbar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-group button {
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  background: var(--color-card-bg);
+  color: var(--color-primary);
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.filter-group button.active,
+.filter-group button:hover {
+  background: var(--color-primary);
+  color: var(--btn-text);
+}
+
+.results-meta {
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+}
+
+.products-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  justify-items: center;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px var(--card-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 340px;
+  content-visibility: auto;
+  contain-intrinsic-size: 320px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px var(--card-shadow);
+}
+
+.product-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.06);
+}
+
+.product-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--gradient-accent);
+  color: var(--btn-text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.product-info {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.product-desc {
+  color: var(--color-text-light);
+  font-size: 0.92rem;
+  margin: 0;
+  min-height: 42px;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.product-price {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.rating {
+  color: #facc15;
+}
+
+.product-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.cta-btn,
+.add-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.cta-btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-text);
+}
+
+.cta-btn:hover {
+  background: var(--btn-primary-hover);
+}
+
+.add-btn {
+  background: var(--gradient-accent);
+  color: var(--btn-text);
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.load-more {
+  margin: 40px auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+.load-more button {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gradient-button);
+  color: var(--btn-text);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.load-more button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--color-text-light);
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 24px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 18px;
+  max-width: 980px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.1fr);
+}
+
+.modal-gallery {
+  position: relative;
+  background: var(--section-alt-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-main-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+
+.gallery-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gallery-controls button {
+  pointer-events: auto;
+  border: none;
+  background: rgba(17, 24, 39, 0.5);
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  margin: 0 14px;
+  cursor: pointer;
+}
+
+.modal-thumbs {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.modal-thumbs img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.modal-thumbs img.active {
+  border-color: var(--color-primary);
+}
+
+.modal-details {
+  padding: 28px 26px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modal-title {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.modal-price {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.modal-desc {
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.meta-item {
+  background: var(--section-alt-bg);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-actions button,
+.modal-actions a {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.modal-actions .buy-btn {
+  background: var(--gradient-button);
+  color: var(--btn-text);
+}
+
+.modal-actions .cart-btn {
+  background: var(--gradient-accent);
+  color: var(--btn-text);
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-light);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--gradient-accent);
+  color: var(--btn-text);
+  border: none;
+  padding: 0.7rem 1.3rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 960px) {
+  .header-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-card {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-main-image {
+    height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-title {
+    font-size: 2rem;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <button id="themeToggle" class="theme-toggle">Dark Mode</button>
+
+  <header class="header">
+    <div class="eyebrow">Marketplace</div>
+    <h1 class="header-title">Discover premium products, curated for you</h1>
+    <p class="header-subtitle">Filter by category, search instantly, and open each product for a full image gallery and detailed metadata.</p>
+    <div class="header-actions">
+      <label class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search products by name, category, or keyword">
+        <span class="search-hint">Press Enter</span>
+      </label>
+      <div class="cart-pill">
+        <span>Cart</span>
+        <span class="cart-badge">0</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="filter-group" id="filterGroup">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="men">Men</button>
+      <button data-filter="women">Women</button>
+      <button data-filter="jewelry">Jewelry</button>
+      <button data-filter="electronics">Electronics</button>
+      <button data-filter="home">Home</button>
+    </div>
+    <div class="results-meta" id="resultsMeta">Showing 0 items</div>
+  </section>
+
+  <section class="products-wrap">
+    <div class="products-grid" id="productsGrid">
+      <article class="product-card" data-category="men" data-title="Urban Motion Sneaker" data-description="Breathable mesh upper with lightweight cushioning." data-price="$89" data-rating="4.7" data-stock="In stock" data-sku="UMS-204" data-shipping="Ships in 24h" data-images="../Images/People/img2.jpg|../Images/People/img3.jpg|../Images/People/img1.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/People/img2.jpg" alt="Urban Motion Sneaker">
+          <span class="product-badge">Top Pick</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Urban Motion Sneaker</h3>
+          <p class="product-desc">Breathable mesh upper with lightweight cushioning.</p>
+          <div class="product-meta">
+            <span class="product-price">$89</span>
+            <span class="rating">★★★★★</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="women" data-title="Silk Day Dress" data-description="Soft drape, flattering waist, and timeless silhouette." data-price="$119" data-rating="4.8" data-stock="In stock" data-sku="SDD-118" data-shipping="Free delivery" data-images="../Images/Africanpeople/img4.jpg|../Images/Africanpeople/img5.jpg|../Images/Africanpeople/img2.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/Africanpeople/img4.jpg" alt="Silk Day Dress">
+          <span class="product-badge">New</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Silk Day Dress</h3>
+          <p class="product-desc">Soft drape, flattering waist, and timeless silhouette.</p>
+          <div class="product-meta">
+            <span class="product-price">$119</span>
+            <span class="rating">★★★★★</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="jewelry" data-title="Aurora Gold Set" data-description="Polished gold tones with gemstone sparkle." data-price="$149" data-rating="4.6" data-stock="Low stock" data-sku="AGS-401" data-shipping="Ships tomorrow" data-images="../Images/Logo brand/adidas.jpg|../Images/Logo brand/amazon.jpg|../Images/Logo brand/meta.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/Logo brand/adidas.jpg" alt="Aurora Gold Set">
+          <span class="product-badge">Limited</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Aurora Gold Set</h3>
+          <p class="product-desc">Polished gold tones with gemstone sparkle.</p>
+          <div class="product-meta">
+            <span class="product-price">$149</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="electronics" data-title="Aether Smart Camera" data-description="4K capture with motion tracking and night mode." data-price="$249" data-rating="4.9" data-stock="In stock" data-sku="ASC-980" data-shipping="Ships today" data-images="../Images/IT/img1.jpg|../Images/IT/img3.jpg|../Images/IT/img2.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/IT/img1.jpg" alt="Aether Smart Camera">
+          <span class="product-badge">Best Seller</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Aether Smart Camera</h3>
+          <p class="product-desc">4K capture with motion tracking and night mode.</p>
+          <div class="product-meta">
+            <span class="product-price">$249</span>
+            <span class="rating">★★★★★</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="home" data-title="Lumen Table Lamp" data-description="Warm ambient glow with matte ceramic base." data-price="$59" data-rating="4.5" data-stock="In stock" data-sku="LTL-330" data-shipping="Free delivery" data-images="../Images/Real estate properties/img1.jpg|../Images/Real estate properties/img2.jpg|../Images/Real estate properties/img3.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/Real estate properties/img1.jpg" alt="Lumen Table Lamp">
+          <span class="product-badge">Editor Pick</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Lumen Table Lamp</h3>
+          <p class="product-desc">Warm ambient glow with matte ceramic base.</p>
+          <div class="product-meta">
+            <span class="product-price">$59</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="men" data-title="Venture Classic Watch" data-description="Steel case with premium leather strap." data-price="$179" data-rating="4.6" data-stock="In stock" data-sku="VCW-572" data-shipping="Ships in 48h" data-images="../Images/People/img4.jpg|../Images/People/img5.jpg|../Images/People/img1.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/People/img4.jpg" alt="Venture Classic Watch">
+          <span class="product-badge">Trending</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Venture Classic Watch</h3>
+          <p class="product-desc">Steel case with premium leather strap.</p>
+          <div class="product-meta">
+            <span class="product-price">$179</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+      <article class="product-card" data-category="women" data-title="Azure Lounge Set" data-description="Cozy loungewear with premium cotton feel." data-price="$74" data-rating="4.4" data-stock="In stock" data-sku="ALS-271" data-shipping="Ships tomorrow" data-images="../Images/Africanpeople/img6.jpg|../Images/Africanpeople/img1.jpg|../Images/Africanpeople/img3.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/Africanpeople/img6.jpg" alt="Azure Lounge Set">
+          <span class="product-badge">Staff Pick</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Azure Lounge Set</h3>
+          <p class="product-desc">Cozy loungewear with premium cotton feel.</p>
+          <div class="product-meta">
+            <span class="product-price">$74</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="jewelry" data-title="Pearl Horizon Earrings" data-description="Elegant pearls with minimal gold hooks." data-price="$68" data-rating="4.7" data-stock="In stock" data-sku="PHE-655" data-shipping="Free delivery" data-images="../Images/Logo brand/paypal.jpg|../Images/Logo brand/netflix.jpg|../Images/Logo brand/google.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/Logo brand/paypal.jpg" alt="Pearl Horizon Earrings">
+          <span class="product-badge">Gift</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Pearl Horizon Earrings</h3>
+          <p class="product-desc">Elegant pearls with minimal gold hooks.</p>
+          <div class="product-meta">
+            <span class="product-price">$68</span>
+            <span class="rating">★★★★★</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="electronics" data-title="Nimbus Wireless Headset" data-description="Noise cancellation with 30-hour battery." data-price="$199" data-rating="4.8" data-stock="In stock" data-sku="NWH-220" data-shipping="Ships today" data-images="../Images/IT/img4.jpg|../Images/IT/img5.jpg|../Images/IT/img2.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/IT/img4.jpg" alt="Nimbus Wireless Headset">
+          <span class="product-badge">Hot</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Nimbus Wireless Headset</h3>
+          <p class="product-desc">Noise cancellation with 30-hour battery.</p>
+          <div class="product-meta">
+            <span class="product-price">$199</span>
+            <span class="rating">★★★★★</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="home" data-title="Cloud Comfort Sofa" data-description="Deep seats with stain-resistant fabric." data-price="$799" data-rating="4.6" data-stock="Limited" data-sku="CCS-045" data-shipping="Ships in 3 days" data-images="../Images/Real estate properties/img4.jpg|../Images/Real estate properties/img5.jpg|../Images/Real estate properties/img2.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/Real estate properties/img4.jpg" alt="Cloud Comfort Sofa">
+          <span class="product-badge">Premium</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Cloud Comfort Sofa</h3>
+          <p class="product-desc">Deep seats with stain-resistant fabric.</p>
+          <div class="product-meta">
+            <span class="product-price">$799</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="men" data-title="Atlas Travel Backpack" data-description="Weatherproof build with modular storage." data-price="$109" data-rating="4.5" data-stock="In stock" data-sku="ATB-690" data-shipping="Ships today" data-images="../Images/Students/img3.jpg|../Images/Students/img5.jpg|../Images/Students/img1.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/Students/img3.jpg" alt="Atlas Travel Backpack">
+          <span class="product-badge">Adventure</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Atlas Travel Backpack</h3>
+          <p class="product-desc">Weatherproof build with modular storage.</p>
+          <div class="product-meta">
+            <span class="product-price">$109</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="women" data-title="Bloom Active Set" data-description="Stretch-fit set for studio and street." data-price="$92" data-rating="4.7" data-stock="In stock" data-sku="BAS-900" data-shipping="Free delivery" data-images="../Images/Africanpeople/img2.jpg|../Images/Africanpeople/img1.jpg|../Images/Africanpeople/img4.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/Africanpeople/img2.jpg" alt="Bloom Active Set">
+          <span class="product-badge">Best Value</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Bloom Active Set</h3>
+          <p class="product-desc">Stretch-fit set for studio and street.</p>
+          <div class="product-meta">
+            <span class="product-price">$92</span>
+            <span class="rating">★★★★★</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="electronics" data-title="Pulse Smart Watch" data-description="Health tracking with adaptive coaching." data-price="$159" data-rating="4.4" data-stock="In stock" data-sku="PSW-786" data-shipping="Ships in 48h" data-images="../Images/IT/img2.jpg|../Images/IT/img1.jpg|../Images/IT/img3.jpg">
+        <div class="product-media">
+          <img class="product-image" loading="lazy" decoding="async" src="../Images/IT/img2.jpg" alt="Pulse Smart Watch">
+          <span class="product-badge">Smart</span>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Pulse Smart Watch</h3>
+          <p class="product-desc">Health tracking with adaptive coaching.</p>
+          <div class="product-meta">
+            <span class="product-price">$159</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="product-actions">
+            <a href="#" class="cta-btn">View Details</a>
+            <button class="add-btn" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="empty-state" id="emptyState">No products match your search. Try a different keyword or filter.</div>
+
+    <div class="load-more">
+      <button id="loadMoreBtn" type="button">Load More</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-gallery">
+      <img id="modalMainImage" class="modal-main-image" src="" alt="Product image" decoding="async">
+      <div class="gallery-controls">
+        <button type="button" id="prevImage">&#8249;</button>
+        <button type="button" id="nextImage">&#8250;</button>
+      </div>
+      <div class="modal-thumbs" id="modalThumbs"></div>
+    </div>
+    <div class="modal-details">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="rating" id="modalRating"></div>
+        </div>
+        <button class="close-btn" type="button" id="closeModal">Close</button>
+      </div>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="meta-grid">
+        <div class="meta-item">Category: <span id="modalCategory"></span></div>
+        <div class="meta-item">SKU: <span id="modalSku"></span></div>
+        <div class="meta-item">Stock: <span id="modalStock"></span></div>
+        <div class="meta-item">Shipping: <span id="modalShipping"></span></div>
+      </div>
+      <div class="modal-actions">
+        <a class="buy-btn" href="#">Buy Now</a>
+        <button class="cart-btn" type="button" id="modalAddBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const themeToggle = document.getElementById("themeToggle");
+  const currentTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  themeToggle.textContent = currentTheme === "dark" ? "Light Mode" : "Dark Mode";
+
+  themeToggle.addEventListener("click", () => {
+    const newTheme =
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "light"
+        : "dark";
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+    themeToggle.textContent = newTheme === "dark" ? "Light Mode" : "Dark Mode";
+  });
+
+  const filterGroup = document.getElementById("filterGroup");
+  const searchInput = document.getElementById("searchInput");
+  const productsGrid = document.getElementById("productsGrid");
+  const productCards = Array.from(document.querySelectorAll(".product-card"));
+  const resultsMeta = document.getElementById("resultsMeta");
+  const emptyState = document.getElementById("emptyState");
+  const loadMoreBtn = document.getElementById("loadMoreBtn");
+  const initialLimit = 8;
+  let currentLimit = initialLimit;
+  let activeFilter = "all";
+
+  const applyFilters = () => {
+    const query = searchInput.value.trim().toLowerCase();
+    const filtered = productCards.filter(card => {
+      const category = card.dataset.category;
+      const title = card.dataset.title.toLowerCase();
+      const description = card.dataset.description.toLowerCase();
+      const matchesFilter = activeFilter === "all" || category === activeFilter;
+      const matchesQuery = !query || title.includes(query) || description.includes(query) || category.includes(query);
+      return matchesFilter && matchesQuery;
+    });
+
+    productCards.forEach(card => card.style.display = "none");
+    filtered.slice(0, currentLimit).forEach(card => card.style.display = "flex");
+
+    resultsMeta.textContent = `Showing ${Math.min(filtered.length, currentLimit)} of ${filtered.length} items`;
+    emptyState.style.display = filtered.length === 0 ? "block" : "none";
+    loadMoreBtn.style.display = filtered.length > currentLimit ? "inline-flex" : "none";
+  };
+
+  filterGroup.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    filterGroup.querySelector(".active").classList.remove("active");
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    currentLimit = initialLimit;
+    applyFilters();
+  });
+
+  const debounce = (fn, delay = 150) => {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), delay);
+    };
+  };
+
+  searchInput.addEventListener("input", debounce(() => {
+    currentLimit = initialLimit;
+    applyFilters();
+  }));
+
+  loadMoreBtn.addEventListener("click", () => {
+    currentLimit += 4;
+    applyFilters();
+  });
+
+  applyFilters();
+
+  const modal = document.getElementById("productModal");
+  const modalMainImage = document.getElementById("modalMainImage");
+  const modalThumbs = document.getElementById("modalThumbs");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalPrice = document.getElementById("modalPrice");
+  const modalDesc = document.getElementById("modalDesc");
+  const modalCategory = document.getElementById("modalCategory");
+  const modalSku = document.getElementById("modalSku");
+  const modalStock = document.getElementById("modalStock");
+  const modalShipping = document.getElementById("modalShipping");
+  const modalRating = document.getElementById("modalRating");
+  const closeModal = document.getElementById("closeModal");
+  const prevImage = document.getElementById("prevImage");
+  const nextImage = document.getElementById("nextImage");
+  const modalAddBtn = document.getElementById("modalAddBtn");
+  let activeImages = [];
+  let activeIndex = 0;
+  let activeCard = null;
+
+  const setActiveImage = index => {
+    if (!activeImages.length) return;
+    activeIndex = (index + activeImages.length) % activeImages.length;
+    modalMainImage.src = activeImages[activeIndex];
+    Array.from(modalThumbs.children).forEach((thumb, i) => {
+      thumb.classList.toggle("active", i === activeIndex);
+    });
+  };
+
+  const openModal = card => {
+    activeCard = card;
+    activeImages = card.dataset.images.split("|");
+    modalThumbs.innerHTML = "";
+    activeImages.forEach((src, i) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = card.dataset.title + " preview";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("click", () => setActiveImage(i));
+      modalThumbs.appendChild(img);
+    });
+    setActiveImage(0);
+
+    modalTitle.textContent = card.dataset.title;
+    modalPrice.textContent = card.dataset.price;
+    modalDesc.textContent = card.dataset.description;
+    modalCategory.textContent = card.dataset.category;
+    modalSku.textContent = card.dataset.sku;
+    modalStock.textContent = card.dataset.stock;
+    modalShipping.textContent = card.dataset.shipping;
+    modalRating.textContent = "Rating: " + card.dataset.rating + " / 5";
+
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
+  };
+
+  productsGrid.addEventListener("click", e => {
+    const viewBtn = e.target.closest(".cta-btn");
+    if (viewBtn) {
+      e.preventDefault();
+      const card = viewBtn.closest(".product-card");
+      if (card) openModal(card);
+      return;
+    }
+
+    const addBtn = e.target.closest(".add-btn");
+    if (addBtn) {
+      e.preventDefault();
+      const card = addBtn.closest(".product-card");
+      addToCart(card);
+    }
+  });
+
+  const closeModalHandler = () => {
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+  };
+
+  closeModal.addEventListener("click", closeModalHandler);
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModalHandler();
+  });
+
+  prevImage.addEventListener("click", () => setActiveImage(activeIndex - 1));
+  nextImage.addEventListener("click", () => setActiveImage(activeIndex + 1));
+
+  let touchStartX = 0;
+  modalMainImage.addEventListener("touchstart", e => {
+    touchStartX = e.touches[0].clientX;
+  });
+
+  modalMainImage.addEventListener("touchend", e => {
+    const touchEndX = e.changedTouches[0].clientX;
+    const delta = touchEndX - touchStartX;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) {
+        setActiveImage(activeIndex - 1);
+      } else {
+        setActiveImage(activeIndex + 1);
+      }
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!modal.classList.contains("active")) return;
+    if (e.key === "Escape") closeModalHandler();
+    if (e.key === "ArrowLeft") setActiveImage(activeIndex - 1);
+    if (e.key === "ArrowRight") setActiveImage(activeIndex + 1);
+  });
+  const CART_KEY = "scyber_cart";
+
+  const parsePrice = priceText => {
+    const num = Number(String(priceText).replace(/[^0-9.]/g, ""));
+    return Number.isFinite(num) ? num : 0;
+  };
+
+  const getCart = () => {
+    try {
+      const raw = localStorage.getItem(CART_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const saveCart = items => {
+    localStorage.setItem(CART_KEY, JSON.stringify(items));
+    updateCartBadge(items);
+  };
+
+  const updateCartBadge = items => {
+    const badge = document.querySelector(".cart-badge");
+    if (!badge) return;
+    const count = items.reduce((sum, item) => sum + (item.qty || 0), 0);
+    badge.textContent = count;
+  };
+
+  const addToCart = card => {
+    if (!card) return;
+    const item = {
+      id: card.dataset.sku,
+      name: card.dataset.title,
+      description: card.dataset.description,
+      category: card.dataset.category,
+      image: card.dataset.images.split("|")[0],
+      priceDisplay: card.dataset.price,
+      priceValue: parsePrice(card.dataset.price),
+      qty: 1
+    };
+
+    const cart = getCart();
+    const existing = cart.find(p => p.id === item.id);
+    if (existing) {
+      alert("This item is already in your cart.");
+      return;
+    }
+    cart.push(item);
+    saveCart(cart);
+  };
+
+  modalAddBtn.addEventListener("click", () => {
+    addToCart(activeCard);
+    closeModalHandler();
+  });
+
+  updateCartBadge(getCart());
+</script>
+<script src="../Js/Script.js"></script>
+</body>
+</html>

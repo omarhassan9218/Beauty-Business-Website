@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart - Art By Leyla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/Styles.css">
+  <link rel="stylesheet" href="Css/main.css">
+  <link rel="stylesheet" href="Library/css/all.min.css">
+  <style>
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .cart-page {
+      padding: 80px 7%;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(37, 99, 235, 0.18), transparent 60%),
+        radial-gradient(900px 400px at 90% 10%, rgba(16, 185, 129, 0.18), transparent 55%),
+        var(--color-bg);
+      min-height: 100vh;
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .cart-header h1 {
+      font-size: 2.2rem;
+      margin: 0;
+    }
+
+    .cart-header p {
+      color: var(--color-text-light);
+      margin: 0;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .cart-list {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--color-border);
+      align-items: center;
+    }
+
+    .cart-item:last-child { border-bottom: none; }
+
+    .cart-item img {
+      width: 90px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .cart-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .cart-item p {
+      margin: 0;
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+    }
+
+    .cart-item .meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cart-item .price {
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .qty-input {
+      width: 80px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--color-danger);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .cart-summary {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      color: var(--color-text-light);
+    }
+
+    .summary-total {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .checkout-btn {
+      display: inline-block;
+      width: 100%;
+      margin-top: 16px;
+      text-align: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--gradient-button);
+      color: var(--btn-text);
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+
+    .checkout-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--color-text-light);
+    }
+
+    .empty-state a {
+      display: inline-block;
+      margin-top: 12px;
+      text-decoration: none;
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .cart-layout { grid-template-columns: 1fr; }
+      .cart-summary { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-actions">
+    <a class="whatsapp-fab" href="https://wa.me/254712345678" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a class="cart-fab" href="cart.html" aria-label="Open cart">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge">3</span>
+    </a>
+    <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+  </div>
+
+  <header class="navbar">
+    <div class="logo-container">
+      <img src="Resources/Images/Logo/Women Logo, Spa Logo, Salon Logo, Beauty Logo PNG and Vector with Transparent Background for Free Download.jpg" alt="Brand Logo" />
+      <h1>Art By Leyla</h1>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+
+    <nav class="nav-links" id="nav-links">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about page.html">About us</a></li>
+        <li><a href="services page.html">Services</a></li>
+        <li><a href="products page.html">Products</a></li>
+        <li><a href="eventpage3.html">Events</a></li>
+        <li><a href="gallery page.html">Gallery</a></li>
+        <li><a href="contact us page.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="info-bar">
+    <div class="info-bar-inner">
+      <div class="info-item"><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</div>
+      <div class="info-item"><i class="fa-solid fa-phone"></i> +254 712 345 678</div>
+      <div class="info-item"><i class="fa-brands fa-whatsapp"></i> WhatsApp: +254 712 345 678</div>
+      <a class="info-cta" href="https://wa.me/254712345678">Book on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="cart-page">
+    <div class="cart-header">
+      <div>
+        <h1>Your Cart</h1>
+        <p>Review items, update quantities, and proceed to checkout.</p>
+      </div>
+      <a class="checkout-btn" href="checkout.html" style="width:auto; padding:10px 18px;">Proceed to Checkout</a>
+    </div>
+
+    <div class="cart-layout">
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Items</span>
+          <span id="summaryItems">0</span>
+        </div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summarySubtotal">$0</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Tax (10%)</span>
+          <span id="summaryTax">$0</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="summaryTotal">$0</span>
+        </div>
+        <a class="checkout-btn" href="checkout.html">Checkout</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer">
+    <div class="footer-column">
+      <h3>About Our Company</h3>
+      <p>
+        Art by Leyla is a beauty spot in Nakuru offering henna design, salon services,
+        training classes, and quality products for ladies.
+      </p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about page.html">About</a>
+        <a href="services page.html">Services</a>
+        <a href="products page.html">Products</a>
+        <a href="eventpage3.html">Events</a>
+        <a href="contact us page.html">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Contact Info</h3>
+      <div class="footer-contact">
+        <p><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</p>
+        <p><i class="fa-solid fa-phone"></i> +254 712 345 678</p>
+        <p><i class="fa-regular fa-envelope"></i> info@Artbyleyla.com</p>
+        <p><i class="fa-regular fa-clock"></i> Mon - Sat: 8:00 AM - 7:00 PM</p>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Subscribe</h3>
+      <p>Stay updated with our latest news, projects, and offers.</p>
+      <div class="footer-subscribe">
+        <input type="email" placeholder="Enter your email" required>
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    &copy; <span id="year"></span> Art by Leyla. All Rights Reserved.
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const dropdowns = document.querySelectorAll(".dropdown");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      menuToggle.textContent = navLinks.classList.contains("active") ? "×" : "☰";
+    });
+
+    dropdowns.forEach((drop) => {
+      drop.addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          drop.classList.toggle("active");
+        }
+      });
+    });
+  </script>
+
+  <script>
+    const CART_KEY = 'scyber_cart';
+
+    const formatMoney = (value) => {
+      const num = Number(value) || 0;
+      return `KSh ${num.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+    };
+
+    const getCart = () => {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const saveCart = (items) => {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+    };
+
+    const renderCart = () => {
+      const cartList = document.getElementById('cartList');
+      const items = getCart();
+
+      if (!items.length) {
+        cartList.innerHTML = `
+          <div class="empty-state">
+            <h3>Your cart is empty</h3>
+            <p>Add products to see them here.</p>
+            <a href="products page.html">Browse products</a>
+          </div>
+        `;
+        updateSummary([]);
+        return;
+      }
+
+      cartList.innerHTML = items.map((item, index) => `
+        <div class="cart-item" data-index="${index}">
+          <img src="${item.image}" alt="${item.name}">
+          <div>
+            <h3>${item.name}</h3>
+            <p>${item.description || ''}</p>
+            <div class="meta">
+              <span class="price">${item.priceDisplay || formatMoney(item.priceValue)}</span>
+              <span>Category: ${item.category || 'General'}</span>
+            </div>
+          </div>
+          <div>
+            <input class="qty-input" type="number" min="1" value="${item.qty || 1}" />
+            <div style="margin-top:10px; text-align:right;">
+              <button class="remove-btn" type="button">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      attachHandlers();
+      updateSummary(items);
+    };
+
+    const attachHandlers = () => {
+      document.querySelectorAll('.cart-item').forEach(itemEl => {
+        const index = Number(itemEl.dataset.index);
+        const qtyInput = itemEl.querySelector('.qty-input');
+        const removeBtn = itemEl.querySelector('.remove-btn');
+
+        qtyInput.addEventListener('input', () => {
+          const items = getCart();
+          const qty = Math.max(1, Number(qtyInput.value || 1));
+          qtyInput.value = qty;
+          items[index].qty = qty;
+          saveCart(items);
+          updateSummary(items);
+        });
+
+        removeBtn.addEventListener('click', () => {
+          const items = getCart();
+          items.splice(index, 1);
+          saveCart(items);
+          renderCart();
+        });
+      });
+    };
+
+    const updateSummary = (items) => {
+      const count = items.reduce((sum, item) => sum + (item.qty || 0), 0);
+      const subtotal = items.reduce((sum, item) => sum + ((item.priceValue || 0) * (item.qty || 0)), 0);
+      const tax = subtotal * 0.1;
+      const total = subtotal + tax;
+
+      document.getElementById('summaryItems').textContent = count;
+      document.getElementById('summarySubtotal').textContent = formatMoney(subtotal);
+      document.getElementById('summaryTax').textContent = formatMoney(tax);
+      document.getElementById('summaryTotal').textContent = formatMoney(total);
+    };
+
+    renderCart();
+  </script>
+
+  <script src='Js/Script.js'></script>
+</body>
+</html>

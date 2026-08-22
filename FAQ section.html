@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ Section</title>
+  <link rel="stylesheet" href="../Css colors/Styles.css">
+  <style>
+   .faq-section {
+width: 100%;
+max-width: 800px;
+background: var(--card-bg);
+border-radius: 20px;
+box-shadow: 0 4px 20px var(--card-shadow);
+padding: 2rem 2.5rem;
+}
+
+body {
+background: var(--color-bg);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 2rem;
+}
+
+.faq-header h2 {
+font-size: 2rem;
+color: var(--color-text);
+}
+
+.faq-header p {
+color: var(--color-text-light);
+margin-top: 0.5rem;
+}
+
+.faq-item {
+border-bottom: 1px solid var(--color-border);
+padding: 1rem 0;
+}
+
+.faq-question {
+display: flex;
+justify-content: space-between;
+align-items: center;
+cursor: pointer;
+color: var(--color-text);
+font-weight: 600;
+transition: color var(--transition);
+}
+
+.faq-question:hover {
+color: var(--color-primary);
+}
+
+.faq-answer {
+max-height: 0;
+overflow: hidden;
+color: var(--color-text-light);
+transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+.faq-answer.active {
+max-height: 200px;
+padding-top: 0.5rem;
+}
+
+.faq-question span {
+transition: transform var(--transition);
+}
+
+.faq-question.active span {
+transform: rotate(45deg);
+}
+
+/* CTA Section */
+.faq-cta button {
+background: var(--gradient-button);
+border: none;
+padding: 0.9rem 2rem;
+border-radius: 50px;
+color: var(--btn-text);
+font-size: 1rem;
+cursor: pointer;
+transition: background var(--transition), transform 0.2s ease;
+}
+
+.faq-cta button:hover {
+background: var(--gradient-hero);
+transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+.faq-section {
+padding: 1.5rem;
+}
+.faq-header h2 {
+font-size: 1.6rem;
+}
+}
+
+  </style>
+</head>
+<body>
+
+  <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+
+  <section class="faq-section">
+    <div class="faq-header">
+      <h2>Frequently Asked Questions</h2>
+      <p>Find quick answers to common questions about our programs and services.</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">What courses do you offer? <span>+</span></div>
+      <div class="faq-answer">We offer a variety of programs including Web Development, AI, and Cybersecurity designed for beginners and professionals.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">How can I enroll? <span>+</span></div>
+      <div class="faq-answer">You can enroll by visiting our courses section and selecting your preferred program. Click “Enroll Now” to start the registration process.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Do you offer online classes? <span>+</span></div>
+      <div class="faq-answer">Yes! We provide flexible online and hybrid classes to make learning more convenient for students globally.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Is there a certificate after completion? <span>+</span></div>
+      <div class="faq-answer">Absolutely. Each student receives a verified digital certificate upon successful completion of the course.</div>
+    </div>
+
+    <div class="faq-cta">
+      <button>Still Have Questions? Contact Us</button>
+    </div>
+  </section>
+
+  <script>
+    const questions = document.querySelectorAll('.faq-question');
+    questions.forEach(q => {
+      q.addEventListener('click', () => {
+        q.classList.toggle('active');
+        const answer = q.nextElementSibling;
+        answer.classList.toggle('active');
+      });
+    });
+  </script>
+<script src='../Js/Script.js'></script>
+</body>
+</html>

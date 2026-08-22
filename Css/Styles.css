@@ -1,0 +1,90 @@
+/* ==== THEME VARIABLES ==== */
+:root {
+  --color-bg: #f9fafb;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-text-light: #4b5563;
+
+  --color-primary: #2563eb;
+  --color-primary-light: #60a5fa;
+  --color-primary-dark: #1e40af;
+
+  --color-secondary: #10b981;
+  --color-secondary-light: #6ee7b7;
+  --color-secondary-dark: #047857;
+
+  --gradient-hero: linear-gradient(135deg, #2563eb, #60a5fa);
+  --gradient-button: linear-gradient(135deg, #2563eb, #3b82f6);
+  --gradient-accent: linear-gradient(135deg, #f97316, #fb923c);
+
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
+  --color-info: #0ea5e9;
+
+  --color-header-bg: #f9fafb;
+  --color-footer-bg: #111827;
+  --color-footer-text: #e5e7eb;
+  --color-card-bg: #ffffff;
+  --color-border: #e5e7eb;
+
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-hover: var(--color-primary-dark);
+  --btn-secondary-bg: var(--color-secondary);
+  --btn-secondary-hover: var(--color-secondary-dark);
+  --btn-text: #ffffff;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.1);
+
+  --card-bg: var(--color-surface);
+  --card-shadow: rgba(0, 0, 0, 0.08);
+  --section-alt-bg: #f3f4f6;
+  --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #f1f5f9;
+  --color-text-light: #cbd5e1;
+
+  --color-primary: #3b82f6;
+  --color-primary-light: #60a5fa;
+  --color-primary-dark: #1d4ed8;
+
+  --color-secondary: #34d399;
+  --color-secondary-light: #6ee7b7;
+  --color-secondary-dark: #059669;
+
+  --gradient-hero: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  --gradient-button: linear-gradient(135deg, #2563eb, #1d4ed8);
+  --gradient-accent: linear-gradient(135deg, #f59e0b, #fbbf24);
+
+  --color-header-bg: #1e293b;
+  --color-footer-bg: #0f172a;
+  --color-footer-text: #cbd5e1;
+  --color-card-bg: #1e293b;
+  --color-border: #334155;
+
+  --card-bg: #1e293b;
+  --card-shadow: rgba(255, 255, 255, 0.05);
+  --section-alt-bg: #111827;
+}
+
+/* === THEME TOGGLE === */
+.theme-toggle {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--gradient-accent);
+  color: var(--btn-text);
+  border: none;
+  padding: 0.7rem 1.3rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.theme-toggle:hover { transform: scale(1.05); }

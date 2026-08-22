@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details - Art By Leyla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/Styles.css">
+  <link rel="stylesheet" href="Css/main.css">
+  <link rel="stylesheet" href="Library/css/all.min.css">
+  <style>
+    .event-hero {
+      position: relative;
+      min-height: 60vh;
+      display: grid;
+      align-items: end;
+      background: linear-gradient(120deg, rgba(0,0,0,0.55), rgba(0,0,0,0.2)),
+        url('Resources/Images/Events/oktavia-ningrum-IbK7caSXG5M-unsplash.jpg') center/cover no-repeat;
+      color: #fff;
+      padding: 70px 8% 60px;
+    }
+    .event-hero .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .event-hero h1 {
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .event-hero p {
+      max-width: 680px;
+      color: #e5e7eb;
+      font-size: 1.05rem;
+    }
+    .event-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .event-hero .btn.secondary {
+      background: transparent;
+      border: 2px solid #fff;
+      color: #fff;
+    }
+
+    .event-wrapper {
+      background: var(--color-bg);
+      padding: 70px 8% 30px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 34px;
+    }
+    .event-card-hero {
+      background: var(--card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .event-card-hero h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .event-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .event-meta-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--section-alt-bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--color-border);
+    }
+    .event-meta-item i {
+      color: var(--color-primary);
+      font-size: 1.1rem;
+    }
+    .event-highlight {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .event-highlight .highlight-box {
+      background: var(--color-card-bg);
+      border: 1px dashed var(--color-border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .event-highlight h4 {
+      font-size: 1rem;
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+    .event-highlight p {
+      color: var(--color-text-light);
+      font-size: 0.95rem;
+    }
+
+    .ticket-card {
+      background: var(--card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 110px;
+    }
+    .ticket-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    .ticket-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin: 12px 0 18px;
+    }
+    .ticket-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--color-text-light);
+    }
+    .ticket-list span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ticket-list i {
+      color: var(--color-secondary);
+    }
+
+    .agenda-section {
+      padding: 40px 8% 70px;
+      background: var(--section-alt-bg);
+    }
+    .agenda-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .agenda-card {
+      background: var(--card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .agenda-time {
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+
+    .event-gallery {
+      padding: 70px 8% 50px;
+      background: var(--color-bg);
+      text-align: center;
+    }
+    .event-gallery-grid {
+      max-width: 1150px;
+      margin: 26px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .event-gallery-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .event-gallery-grid img:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .gallery-modal .modal-content {
+      max-width: 900px;
+      width: 92%;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+    .gallery-modal img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+    }
+    .gallery-caption {
+      color: var(--color-text);
+      font-size: 1rem;
+      text-align: center;
+    }
+    .gallery-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 2rem;
+      color: var(--color-text);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .related-events {
+      padding: 20px 8% 80px;
+      background: var(--color-bg);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .event-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .ticket-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-actions">
+    <a class="whatsapp-fab" href="https://wa.me/254712345678" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a class="cart-fab" href="cart.html" aria-label="Open cart">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge">3</span>
+    </a>
+    <button id="themeToggle" class="theme-toggle">Dark Mode</button>
+  </div>
+
+  <header class="navbar">
+    <div class="logo-container">
+      <img src="Resources/Images/Logo/Women Logo, Spa Logo, Salon Logo, Beauty Logo PNG and Vector with Transparent Background for Free Download.jpg" alt="Brand Logo" />
+      <h1>Art By Leyla</h1>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+
+    <nav class="nav-links" id="nav-links">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about page.html">About us</a></li>
+        <li><a href="services page.html">Services</a></li>
+        <li><a href="products page.html">Products</a></li>
+        <li><a id="active-class" href="event page.html">Events</a></li>
+        <li><a href="#footer">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="info-bar">
+    <div class="info-bar-inner">
+      <div class="info-item"><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</div>
+      <div class="info-item"><i class="fa-solid fa-phone"></i> +254 712 345 678</div>
+      <div class="info-item"><i class="fa-brands fa-whatsapp"></i> WhatsApp: +254 712 345 678</div>
+      <a class="info-cta" href="https://wa.me/254712345678">Book on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="event-hero">
+    <div>
+      <span class="hero-badge"><i class="fa-solid fa-calendar-days"></i> Featured Event</span>
+      <h1>Henna Basics Class</h1>
+      <p>Join our beginner-friendly workshop and learn essential strokes, cone control, and elegant patterns with step-by-step guidance from Leyla.</p>
+      <div class="event-hero-actions">
+        <a href="#tickets" class="btn">Reserve Your Spot</a>
+        <a href="#gallery" class="btn secondary">View Event Photos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="event-wrapper">
+    <div class="event-card-hero">
+      <h2>Event Details</h2>
+      <p>Spend a focused half-day session learning how to mix henna, hold cones correctly, and create clean lines with confidence. Practice templates and live demos are included.</p>
+
+      <div class="event-meta-grid">
+        <div class="event-meta-item"><i class="fa-regular fa-calendar"></i> Feb 18, 2026</div>
+        <div class="event-meta-item"><i class="fa-regular fa-clock"></i> 10:00 AM - 1:00 PM</div>
+        <div class="event-meta-item"><i class="fa-solid fa-location-dot"></i> Art by Leyla Studio, Nakuru</div>
+        <div class="event-meta-item"><i class="fa-solid fa-user-group"></i> 18 Seats Available</div>
+      </div>
+
+      <h3>What You Will Learn</h3>
+      <div class="event-highlight">
+        <div class="highlight-box">
+          <h4>Henna Prep</h4>
+          <p>Mixing, cone setup, and safe aftercare techniques.</p>
+        </div>
+        <div class="highlight-box">
+          <h4>Core Strokes</h4>
+          <p>Lines, dots, petals, and clean fill patterns.</p>
+        </div>
+        <div class="highlight-box">
+          <h4>Bridal Motifs</h4>
+          <p>Structured floral layouts and negative space styling.</p>
+        </div>
+        <div class="highlight-box">
+          <h4>Practice Time</h4>
+          <p>Guided practice with feedback and Q and A.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="ticket-card" id="tickets">
+      <h3>Reserve Your Seat</h3>
+      <p>All materials included. Spots are limited for focused coaching.</p>
+      <div class="ticket-price">KSh 2,500</div>
+      <div class="ticket-list">
+        <span><i class="fa-solid fa-check"></i> Beginner friendly</span>
+        <span><i class="fa-solid fa-check"></i> Practice cones and stencils</span>
+        <span><i class="fa-solid fa-check"></i> Refreshments included</span>
+      </div>
+      <a class="btn" href="https://wa.me/254712345678">Book on WhatsApp</a>
+      <p style="margin-top: 12px; color: var(--color-text-light); font-size: 0.95rem;">Call +254 712 345 678 for group packages.</p>
+    </aside>
+  </section>
+
+  <section class="agenda-section">
+    <div class="gallery-header">
+      <h2>Event Schedule</h2>
+      <p>Plan your day with our short, focused agenda.</p>
+    </div>
+    <div class="agenda-grid">
+      <div class="agenda-card">
+        <div class="agenda-time">10:00 AM</div>
+        <h4>Welcome and Setup</h4>
+        <p>Meet the instructor, receive your kit, and settle in.</p>
+      </div>
+      <div class="agenda-card">
+        <div class="agenda-time">10:30 AM</div>
+        <h4>Henna Mixing</h4>
+        <p>Learn safe prep and the perfect cone consistency.</p>
+      </div>
+      <div class="agenda-card">
+        <div class="agenda-time">11:15 AM</div>
+        <h4>Core Strokes Lab</h4>
+        <p>Hands-on practice with shapes and gradients.</p>
+      </div>
+      <div class="agenda-card">
+        <div class="agenda-time">12:15 PM</div>
+        <h4>Bridal Pattern Demo</h4>
+        <p>Complete motif layout with clean symmetry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="event-gallery" id="gallery">
+    <div class="gallery-header">
+      <h2>Event Gallery</h2>
+      <p>Tap any photo to view a larger version.</p>
+    </div>
+    <div class="event-gallery-grid">
+      <img src="Resources/Images/Events/jo-szczepanska-5aiRb5f464A-unsplash.jpg" alt="Class preparation" data-caption="Class preparation and kits">
+      <img src="Resources/Images/Events/kenny-eliason-1-aA2Fadydc-unsplash.jpg" alt="Hands-on practice" data-caption="Guided henna practice">
+      <img src="Resources/Images/Events/dylan-gillis-KdeqA3aTnBY-unsplash.jpg" alt="Instructor demo" data-caption="Live instructor demo">
+      <img src="Resources/Images/Events/smkn-1-gantar-wHKFgV9VWsM-unsplash.jpg" alt="Finished motifs" data-caption="Finished motifs and feedback">
+    </div>
+  </section>
+
+  <section class="related-events">
+    <h2>More Events You May Like</h2>
+    <p class="section-subtitle">Bridal sessions, in-store experiences, and upcoming classes.</p>
+    <div class="events-grid">
+      <div class="event-card">
+        <img src="Resources/Images/Events/kenny-eliason-1-aA2Fadydc-unsplash.jpg" alt="Bridal Henna Week">
+        <div class="event-content">
+          <span class="event-category">Bridal</span>
+          <h3>Bridal Henna Week</h3>
+          <div class="event-meta">
+            <span>Mar 5, 2026</span>
+            <span>9:00 AM - 6:00 PM</span>
+            <span>Nakuru</span>
+          </div>
+          <p>Exclusive slots for brides and bridal squads with customized designs.</p>
+          <a href="#">View Details</a>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <img src="Resources/Images/Events/oktavia-ningrum-IbK7caSXG5M-unsplash.jpg" alt="Fragrance Try-On Day">
+        <div class="event-content">
+          <span class="event-category">In-Store</span>
+          <h3>Fragrance Try-On Day</h3>
+          <div class="event-meta">
+            <span>Apr 12, 2026</span>
+            <span>11:00 AM - 4:00 PM</span>
+            <span>Nakuru</span>
+          </div>
+          <p>Sample our bestselling perfumes and get personalized recommendations.</p>
+          <a href="#">View Details</a>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <img src="Resources/Images/Events/dylan-gillis-KdeqA3aTnBY-unsplash.jpg" alt="Advanced Henna Workshop">
+        <div class="event-content">
+          <span class="event-category">Workshop</span>
+          <h3>Advanced Henna Workshop</h3>
+          <div class="event-meta">
+            <span>May 9, 2026</span>
+            <span>10:00 AM - 2:00 PM</span>
+            <span>Nakuru</span>
+          </div>
+          <p>Level up with shading, bridal detailing, and client consultation tips.</p>
+          <a href="#">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-container">
+      <div class="cta-content">
+        <div class="cta-badge">Reserve Your Spot</div>
+        <h2>Ready for the Next Event?</h2>
+        <p>Join our upcoming workshops or book a bridal consultation with Leyla.</p>
+        <div class="cta-buttons">
+          <a href="https://wa.me/254712345678" class="cta-btn primary">Book Now</a>
+          <a href="services page.html" class="cta-btn secondary">See Services</a>
+        </div>
+      </div>
+      <div class="cta-image">
+        <img src="Resources/Images/Hennah/masih-tahmasby-IJVBrWvmcUI-unsplash.jpg" alt="Henna design">
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer">
+    <div class="footer-column">
+      <h3>About Our Company</h3>
+      <p>
+        Art by Leyla is a beauty spot in Nakuru offering henna design, salon services,
+        training classes, and quality products for ladies.
+      </p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about page.html">About</a>
+        <a href="services page.html">Services</a>
+        <a href="products page.html">Products</a>
+        <a href="event page.html">Events</a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Contact Info</h3>
+      <div class="footer-contact">
+        <p><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</p>
+        <p><i class="fa-solid fa-phone"></i> +254 712 345 678</p>
+        <p><i class="fa-regular fa-envelope"></i> info@Artbyleyla.com</p>
+        <p><i class="fa-regular fa-clock"></i> Mon - Sat: 8:00 AM - 7:00 PM</p>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Subscribe</h3>
+      <p>Stay updated with our latest news, projects, and offers.</p>
+      <div class="footer-subscribe">
+        <input type="email" placeholder="Enter your email" required>
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    &copy; <span id="year"></span> Art by Leyla. All Rights Reserved.
+  </div>
+
+  <div class="modal gallery-modal" id="galleryModal">
+    <button class="gallery-close" type="button" aria-label="Close">&times;</button>
+    <div class="modal-content">
+      <img id="galleryImage" src="" alt="Event photo">
+      <div class="gallery-caption" id="galleryCaption"></div>
+    </div>
+  </div>
+
+  <script nomodule src="Library/js/ionicons.esm.js"></script>
+  <script nomodule src="Library/js/ionicons.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const dropdowns = document.querySelectorAll(".dropdown");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      menuToggle.textContent = navLinks.classList.contains("active") ? "×" : "☰";
+    });
+
+    dropdowns.forEach((drop) => {
+      drop.addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          drop.classList.toggle("active");
+        }
+      });
+    });
+  </script>
+
+  <script>
+    const galleryModal = document.getElementById("galleryModal");
+    const galleryImage = document.getElementById("galleryImage");
+    const galleryCaption = document.getElementById("galleryCaption");
+    const galleryClose = document.querySelector(".gallery-close");
+
+    document.querySelectorAll(".event-gallery-grid img").forEach((img) => {
+      img.addEventListener("click", () => {
+        galleryImage.src = img.src;
+        galleryImage.alt = img.alt || "Event photo";
+        galleryCaption.textContent = img.dataset.caption || img.alt || "";
+        galleryModal.classList.add("active");
+      });
+    });
+
+    const closeGallery = () => galleryModal.classList.remove("active");
+    galleryClose.addEventListener("click", closeGallery);
+    galleryModal.addEventListener("click", (e) => {
+      if (e.target === galleryModal) closeGallery();
+    });
+  </script>
+
+  <script src='Js/Script.js'></script>
+</body>
+</html>

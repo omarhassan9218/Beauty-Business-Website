@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Art By Leyla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/Styles.css">
+  <link rel="stylesheet" href="Css/main.css">
+  <link rel="stylesheet" href="Library/css/all.min.css">
+  <style>
+    .gallery-hero {
+      position: relative;
+      min-height: 45vh;
+      display: grid;
+      align-items: end;
+      padding: 70px 8% 60px;
+      background:
+        linear-gradient(120deg, rgba(0,0,0,0.6), rgba(0,0,0,0.25)),
+        url('Resources/Images/Hennah/pexels-itskhalidkhan-12942526.jpg') center/cover no-repeat;
+      color: #fff;
+    }
+    .gallery-hero h1 {
+      font-size: clamp(34px, 4vw, 56px);
+      margin-bottom: 10px;
+    }
+    .gallery-hero p {
+      color: #e5e7eb;
+      max-width: 720px;
+    }
+
+    .gallery-section {
+      background: var(--color-bg);
+      padding: 70px 8% 90px;
+    }
+    .gallery-intro {
+      max-width: 900px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+    .gallery-intro h2 {
+      margin-bottom: 8px;
+    }
+    .gallery-intro p {
+      color: var(--color-text-light);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .gallery-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-card .caption {
+      padding: 12px 14px 16px;
+    }
+    .gallery-card .caption h4 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+    .gallery-card .caption p {
+      color: var(--color-text-light);
+      font-size: 0.92rem;
+    }
+    .load-more-wrap {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+    }
+    .load-more-btn {
+      background: var(--gradient-button);
+      color: var(--btn-text);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .load-more-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .gallery-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1200;
+    }
+    .gallery-modal.active {
+      display: flex;
+    }
+    .modal-inner {
+      max-width: 900px;
+      width: 100%;
+      background: var(--color-surface);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .modal-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 70vh;
+      object-fit: cover;
+    }
+    .modal-caption {
+      padding: 16px 20px 20px;
+    }
+    .modal-caption h3 {
+      margin-bottom: 6px;
+    }
+    .modal-caption p {
+      color: var(--color-text-light);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="floating-actions">
+    <a class="whatsapp-fab" href="https://wa.me/254712345678" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a class="cart-fab" href="cart.html" aria-label="Open cart">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge">0</span>
+    </a>
+    <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+  </div>
+
+  <header class="navbar">
+    <div class="logo-container">
+      <img src="Resources/Images/Logo/Women Logo, Spa Logo, Salon Logo, Beauty Logo PNG and Vector with Transparent Background for Free Download.jpg" alt="Brand Logo" />
+      <span class="logo-text">Art By Leyla</span>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="nav-links">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about page.html">About us</a></li>
+        <li><a href="services page.html">Services</a></li>
+        <li><a href="products page.html">Products</a></li>
+        <li><a href="eventpage3.html">Events</a></li>
+        <li><a id="active-class" href="gallery page.html">Gallery</a></li>
+        <li><a href="contact us page.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="info-bar">
+    <div class="info-bar-inner">
+      <div class="info-item"><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</div>
+      <div class="info-item"><i class="fa-solid fa-phone"></i> +254 712 345 678</div>
+      <div class="info-item"><i class="fa-brands fa-whatsapp"></i> WhatsApp: +254 712 345 678</div>
+      <a class="info-cta" href="https://wa.me/254712345678">Book on WhatsApp</a>
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="gallery-hero">
+      <div>
+        <h1>Art By Leyla Gallery</h1>
+        <p>Explore our henna designs, bridal artistry, salon finishes, and product collections. Tap any image to view it clearly.</p>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-intro">
+        <h2>Henna & Beauty Showcase</h2>
+        <p>Elegant, clean, and photo-ready designs crafted for brides and ladies in Nakuru.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-card" data-title="Bridal Henna Detail" data-caption="Fine lines and clean shading for a timeless bridal look." data-full="Resources/Images/Hennah/pexels-itskhalidkhan-12942526.jpg">
+          <img src="Resources/Images/Hennah/pexels-itskhalidkhan-12942526.jpg" loading="lazy" alt="Bridal henna detail">
+          <div class="caption">
+            <h4>Bridal Henna Detail</h4>
+            <p>Fine lines and clean shading.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-title="Elegant Palm Design" data-caption="Soft floral motifs with balanced symmetry." data-full="Resources/Images/Hennah/pexels-amreet-pandey-862352121-33557605.jpg">
+          <img src="Resources/Images/Hennah/pexels-amreet-pandey-862352121-33557605.jpg" loading="lazy" alt="Elegant palm henna design">
+          <div class="caption">
+            <h4>Elegant Palm Design</h4>
+            <p>Soft floral motifs.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-title="Salon Styling" data-caption="Clean finish and polished styling." data-full="Resources/Images/Hennah/masih-tahmasby-IJVBrWvmcUI-unsplash.jpg">
+          <img src="Resources/Images/Hennah/masih-tahmasby-IJVBrWvmcUI-unsplash.jpg" loading="lazy" alt="Salon styling">
+          <div class="caption">
+            <h4>Hennah design</h4>
+            <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-title="Salon Styling" data-caption="Clean finish and polished styling." data-full="Resources/Images/Hennah/pexels-__checan27__-ck-3033331-6716575.jpg">
+          <img src="Resources/Images/Hennah/pexels-__checan27__-ck-3033331-6716575.jpg" loading="lazy" alt="Salon styling">
+          <div class="caption">
+            <h4>Hennah design</h4>
+            <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+
+        <div class="gallery-card" data-title="Salon Styling" data-caption="Clean finish and polished styling." data-full="Resources/Images/Hennah/pexels-alby-32155367.jpg">
+          <img src="Resources/Images/Hennah/pexels-alby-32155367.jpg" loading="lazy" alt="Salon styling">
+          <div class="caption">
+            <h4>Hennah design</h4>
+            <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+
+        <div class="gallery-card" data-title="Salon Styling" data-caption="Clean finish and polished styling." data-full="Resources/Images/Hennah/pexels-amreet-pandey-862352121-33557605.jpg">
+          <img src="Resources/Images/Hennah/pexels-amreet-pandey-862352121-33557605.jpg" loading="lazy" alt="Salon styling">
+          <div class="caption">
+            <h4>Hennah design</h4>
+            <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+
+        <div class="gallery-card" data-title="Salon Styling" data-caption="Clean finish and polished styling." data-full="Resources/Images/Hennah/pexels-chinarianphotographer-8422501.jpg">
+          <img src="Resources/Images/Hennah/pexels-chinarianphotographer-8422501.jpg" loading="lazy" alt="Salon styling">
+          <div class="caption">
+            <h4>Hennah design</h4>
+            <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+
+        <div class="gallery-card" data-title="Salon Styling" data-caption="Clean finish and polished styling." data-full="Resources/Images/Hennah/pexels-firman-dasmir-2147891286-30370332.jpg">
+          <img src="Resources/Images/Hennah/pexels-firman-dasmir-2147891286-30370332.jpg" loading="lazy" alt="Salon styling">
+          <div class="caption">
+            <h4>Hennah design</h4>
+            <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+
+        <div class="gallery-card" data-title="Salon Styling" data-caption="Clean finish and polished styling." data-full="Resources/Images/Hennah/pexels-freestockpro-12465309.jpg">
+          <img src="Resources/Images/Hennah/pexels-freestockpro-12465309.jpg" loading="lazy" alt="Salon styling">
+          <div class="caption">
+            <h4>Hennah design</h4>
+            <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+
+        <div class="gallery-card" data-title="Salon Styling" data-caption="Clean finish and polished styling." data-full="Resources/Images/Hennah/pexels-meenee-2643557.jpg">
+          <img src="Resources/Images/Hennah/pexels-meenee-2643557.jpg" loading="lazy" alt="Salon styling">
+          <div class="caption">
+            <h4>Hennah design</h4>
+            <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+
+        <div class="gallery-card" data-title="Salon Styling" data-caption="Clean finish and polished styling." data-full="Resources/Images/Hennah/pexels-meenee-5359316.jpg">
+          <img src="Resources/Images/Hennah/pexels-meenee-5359316.jpg" loading="lazy" alt="Salon styling">
+          <div class="caption">
+            <h4>Hennah design</h4>
+            <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+       
+
+        <!-- Extra items (initially hidden; revealed with Load More) -->
+        <div class="gallery-card" data-title="Henna Class Practice" data-caption="Student practice with clean strokes." data-full="Resources/Images/Hennah/pexels-meenee-6843085.jpg">
+          <img src="Resources/Images/Hennah/pexels-meenee-6843085.jpg" loading="lazy" alt="Henna class practice">
+          <div class="caption">
+            <h4>Hennna design</h4>
+             <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-title="Henna Class Practice" data-caption="Student practice with clean strokes." data-full="Resources/Images/Hennah/pexels-meenee-6843087.jpg">
+          <img src="Resources/Images/Hennah/pexels-meenee-6843087.jpg" loading="lazy" alt="Henna class practice">
+          <div class="caption">
+            <h4>Hennna design</h4>
+             <p>Polished, event-ready.</p>
+          </div>
+        </div>
+        
+        <div class="gallery-card" data-title="Henna Class Practice" data-caption="Student practice with clean strokes." data-full="Resources/Images/Hennah/pexels-mysara-hassan-116278479-29169303.jpg">
+          <img src="Resources/Images/Hennah/pexels-mysara-hassan-116278479-29169303.jpg" loading="lazy" alt="Henna class practice">
+          <div class="caption">
+            <h4>Hennna design</h4>
+             <p>Polished, event-ready.</p>
+          </div>
+        </div>
+        
+        <div class="gallery-card" data-title="Henna Class Practice" data-caption="Student practice with clean strokes." data-full="Resources/Images/Hennah/pexels-qaarif-17416763.jpg">
+          <img src="Resources/Images/Hennah/pexels-qaarif-17416763.jpg" loading="lazy" alt="Henna class practice">
+          <div class="caption">
+            <h4>Hennna design</h4>
+             <p>Polished, event-ready.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="load-more-btn" id="loadMoreBtn">Load More</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalCaption" aria-hidden="true">
+    <div class="modal-inner">
+      <button class="modal-close" id="modalClose" aria-label="Close image">&times;</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-caption">
+        <h3 id="modalTitle"></h3>
+        <p id="modalCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer">
+    <div class="footer-column">
+      <h3>About Our Company</h3>
+      <p>
+        Art by Leyla is a beauty spot in Nakuru offering henna design, salon services,
+        training classes, and quality products for ladies.
+      </p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about page.html">About</a>
+        <a href="services page.html">Services</a>
+        <a href="products page.html">Products</a>
+        <a href="eventpage3.html">Events</a>
+        <a href="gallery page.html">Gallery</a>
+        <a href="contact us page.html">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Contact Info</h3>
+      <div class="footer-contact">
+        <p><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</p>
+        <p><i class="fa-solid fa-phone"></i> +254 712 345 678</p>
+        <p><i class="fa-regular fa-envelope"></i> info@Artbyleyla.com</p>
+        <p><i class="fa-regular fa-clock"></i> Mon - Sat: 8:00 AM - 7:00 PM</p>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Subscribe</h3>
+      <p>Stay updated with our latest news, projects, and offers.</p>
+      <div class="footer-subscribe">
+        <input type="email" placeholder="Enter your email" required>
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    &copy; <span id="year"></span> Art by Leyla. All Rights Reserved.
+  </div>
+
+  <script nomodule src="Library/js/ionicons.esm.js"></script>
+  <script nomodule src="Library/js/ionicons.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const dropdowns = document.querySelectorAll(".dropdown");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      const isOpen = navLinks.classList.contains("active");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    dropdowns.forEach((drop) => {
+      drop.addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          drop.classList.toggle("active");
+        }
+      });
+    });
+  </script>
+  <script>
+    const galleryModal = document.getElementById('galleryModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCaption = document.getElementById('modalCaption');
+    const modalClose = document.getElementById('modalClose');
+
+    const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const batchSize = 12;
+    let visibleCount = 0;
+
+    const renderBatch = () => {
+      visibleCount += batchSize;
+      galleryCards.forEach((card, idx) => {
+        card.style.display = idx < visibleCount ? 'block' : 'none';
+      });
+      if (visibleCount >= galleryCards.length) {
+        loadMoreBtn.style.display = 'none';
+      }
+    };
+
+    renderBatch();
+    loadMoreBtn.addEventListener('click', renderBatch);
+
+    galleryCards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalImage.src = card.dataset.full;
+        modalImage.alt = card.dataset.title || 'Gallery image';
+        modalTitle.textContent = card.dataset.title || '';
+        modalCaption.textContent = card.dataset.caption || '';
+        galleryModal.classList.add('active');
+        galleryModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    const closeModal = () => {
+      galleryModal.classList.remove('active');
+      galleryModal.setAttribute('aria-hidden', 'true');
+    };
+
+    modalClose.addEventListener('click', closeModal);
+    galleryModal.addEventListener('click', (e) => {
+      if (e.target === galleryModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && galleryModal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
+
+  <script src="Js/Script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hero Carousel</title>
+<link rel="stylesheet" href="../Css colors/Styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ===== HERO CAROUSEL ===== */
+.hero-carousel {
+  position: relative;
+  height: 80vh;
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1s ease, transform 1.2s ease;
+  z-index: 1;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+/* Dark gradient overlay */
+.hero-slide::before {
+  content: "";
+    z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0.75) 0%,
+    rgba(0,0,0,0.35) 40%,
+    rgba(0,0,0,0.15) 100%
+  );
+}
+
+/* ===== CONTENT OVERLAY ===== */
+.overlay {
+  position: absolute;
+  left: 7%;
+  bottom: 12%;
+  max-width: 520px;
+  z-index: 2;
+}
+
+.overlay h1 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  color: #fff;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.overlay p {
+  color: #e5e7eb;
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  display: inline-block;
+  background: var(--gradient-button);
+  color: var(--btn-text);
+  padding: 14px 26px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+
+/* ===== NAV ARROWS ===== */
+.carousel-nav {
+position: absolute;
+  inset: 0;
+  z-index: 10;           /* 👈 force on top */
+  pointer-events: none;
+}
+
+.carousel-btn {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  pointer-events: auto;
+  z-index: 11;
+  opacity: 0.85;
+}
+
+.carousel-btn:hover {
+  background: rgba(0,0,0,0.85);
+  transform: translateY(-50%) scale(1.08);
+  opacity: 1;
+}
+
+.carousel-btn.prev { left: 30px; }
+.carousel-btn.next { right: 30px; }
+
+/* ===== DOT INDICATORS ===== */
+.carousel-dots {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 5;
+}
+
+.carousel-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+.carousel-dots span.active,
+.carousel-dots button.active {
+  background: #fff;
+  transform: scale(1.2);
+}
+
+.carousel-dots button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .overlay {
+    left: 5%;
+    bottom: 10%;
+    max-width: 90%;
+  }
+
+  .carousel-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+</style>
+</head>
+<body>
+<button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+<section class="hero-carousel">
+  <div class="hero-slide active" style="background-image:url('../Images/IT/img1.jpg');">
+    <div class="overlay">
+      <h1>Digital Solutions</h1>
+      <p>We create systems that transform workflow.</p>
+      <a href="#" class="btn">Get Started</a>
+    </div>
+  </div>
+
+  <div class="hero-slide" style="background-image:url('../Images/IT/img2.jpg');">
+    <div class="overlay">
+      <h1>Smart Management</h1>
+      <p>Organize, track, and analyze in real time.</p>
+      <a href="#" class="btn">Learn More</a>
+    </div>
+  </div>
+
+  <div class="hero-slide" style="background-image:url('../Images/IT/img3.jpg');">
+    <div class="overlay">
+      <h1>Secure & Reliable</h1>
+      <p>Your data is protected with enterprise security.</p>
+      <a href="#" class="btn">Explore</a>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="carousel-nav">
+    <button class="carousel-btn prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="carousel-btn next" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- DOTS -->
+  <div class="carousel-dots"></div>
+</section>
+
+
+<script>
+const slides = document.querySelectorAll('.hero-slide');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+const dotsContainer = document.querySelector('.carousel-dots');
+const carousel = document.querySelector('.hero-carousel');
+
+let index = 0;
+let interval;
+
+/* Create dots */
+slides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+  if (i === 0) dot.classList.add('active');
+  dot.addEventListener('click', () => goToSlide(i));
+  dotsContainer.appendChild(dot);
+});
+
+const dots = dotsContainer.querySelectorAll('button');
+
+function showSlide(i) {
+  slides.forEach((s, j) => s.classList.toggle('active', j === i));
+  dots.forEach((d, j) => d.classList.toggle('active', j === i));
+  dots.forEach((d, j) => d.setAttribute('aria-current', j === i ? 'true' : 'false'));
+}
+
+function nextSlide() {
+  index = (index + 1) % slides.length;
+  showSlide(index);
+}
+
+function prevSlide() {
+  index = (index - 1 + slides.length) % slides.length;
+  showSlide(index);
+}
+
+function goToSlide(i) {
+  index = i;
+  showSlide(index);
+  resetAuto();
+}
+
+function resetAuto() {
+  clearInterval(interval);
+  interval = setInterval(nextSlide, 5000);
+}
+
+nextBtn.addEventListener('click', () => { nextSlide(); resetAuto(); });
+prevBtn.addEventListener('click', () => { prevSlide(); resetAuto(); });
+
+carousel.addEventListener('mouseenter', () => clearInterval(interval));
+carousel.addEventListener('mouseleave', resetAuto);
+carousel.addEventListener('focusin', () => clearInterval(interval));
+carousel.addEventListener('focusout', resetAuto);
+
+interval = setInterval(nextSlide, 5000);
+</script>
+
+<script src='../Js/Script.js'></script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Art By Leyla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/Styles.css">
+  <link rel="stylesheet" href="Css/main.css">
+  <link rel="stylesheet" href="Library/css/all.min.css">
+  <style>
+    .contact-hero {
+      position: relative;
+      min-height: 55vh;
+      display: grid;
+      align-items: end;
+      padding: 70px 8% 60px;
+      background:
+        linear-gradient(120deg, rgba(0,0,0,0.55), rgba(0,0,0,0.2)),
+        url('Resources/Images/Hennah/pexels-soft__work__-1913651507-34370648.jpg') center/cover no-repeat;
+      color: #fff;
+    }
+    .contact-hero h1 {
+      font-size: clamp(34px, 4vw, 56px);
+      margin-bottom: 10px;
+    }
+    .contact-hero p {
+      color: #e5e7eb;
+      max-width: 720px;
+    }
+
+    .contact-strip {
+      background: var(--section-alt-bg);
+      padding: 35px 8%;
+    }
+    .contact-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .contact-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-pill i {
+      font-size: 1.3rem;
+      color: var(--color-primary);
+    }
+
+    .contact-wrapper {
+      background: var(--color-bg);
+      padding: 70px 8% 50px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .contact-card {
+      background: var(--card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .contact-card h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .contact-card p {
+      color: var(--color-text-light);
+      margin-bottom: 18px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+    .contact-form .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .contact-form textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+    .contact-form button {
+      justify-self: start;
+      background: var(--gradient-button);
+      color: var(--btn-text);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-md);
+    }
+    .contact-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 16px;
+    }
+    .detail-box {
+      background: var(--card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-box h4 {
+      margin-bottom: 8px;
+    }
+    .detail-list {
+      display: grid;
+      gap: 8px;
+      color: var(--color-text-light);
+      font-size: 0.95rem;
+    }
+    .detail-list span {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .detail-list i {
+      color: var(--color-primary);
+    }
+
+    .contact-map {
+      margin-top: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      min-height: 280px;
+      background: var(--color-surface);
+    }
+    .contact-map iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      border: 0;
+    }
+
+    .location-hours {
+      padding: 60px 8% 40px;
+      background: var(--color-bg);
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .location-card,
+    .hours-card,
+    .tips-card {
+      background: var(--card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hours-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--color-text-light);
+      font-size: 0.95rem;
+    }
+    .tips-list {
+      display: grid;
+      gap: 8px;
+      color: var(--color-text-light);
+      font-size: 0.95rem;
+    }
+
+    .contact-faq {
+      padding: 40px 8% 80px;
+      background: var(--section-alt-bg);
+    }
+    .contact-faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .faq-card {
+      background: var(--card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 980px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .location-hours {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-actions">
+    <a class="whatsapp-fab" href="https://wa.me/254712345678" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a class="cart-fab" href="cart.html" aria-label="Open cart">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge">0</span>
+    </a>
+    <button id="themeToggle" class="theme-toggle">Dark Mode</button>
+  </div>
+
+  <header class="navbar">
+    <div class="logo-container">
+      <img src="Resources/Images/Logo/Women Logo, Spa Logo, Salon Logo, Beauty Logo PNG and Vector with Transparent Background for Free Download.jpg" alt="Brand Logo" />
+      <span class="logo-text">Art By Leyla</span>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="nav-links">
+      <ul>
+        <li ><a  href="index.html">Home</a></li>
+        <li><a href="about page.html">About us</a></li>
+        <li><a  href="services page.html">Services</a></li>
+        <li><a  href="products page.html">Products</a></li>
+        <li><a  href="eventpage3.html">Events</a></li>
+        <li><a href="gallery page.html">Gallery</a></li>
+        <li><a id="active-class" href="contact us page.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="info-bar">
+    <div class="info-bar-inner">
+      <div class="info-item"><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</div>
+      <div class="info-item"><i class="fa-solid fa-phone"></i> +254 712 345 678</div>
+      <div class="info-item"><i class="fa-brands fa-whatsapp"></i> WhatsApp: +254 712 345 678</div>
+      <a class="info-cta" href="https://wa.me/254712345678">Book on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="contact-hero">
+    <div>
+      <h1>Let’s Talk Beauty</h1>
+      <p>Book your henna session, bridal package, salon appointment, or ask about products. We reply fast on WhatsApp and phone.</p>
+    </div>
+  </section>
+
+  <section class="contact-strip">
+    <div class="contact-strip-inner">
+      <div class="contact-pill">
+        <i class="fa-solid fa-phone"></i>
+        <div>
+          <strong>Call Us</strong>
+          <div>+254 712 345 678</div>
+        </div>
+      </div>
+      <div class="contact-pill">
+        <i class="fa-brands fa-whatsapp"></i>
+        <div>
+          <strong>WhatsApp</strong>
+          <div>Fast replies for bookings</div>
+        </div>
+      </div>
+      <div class="contact-pill">
+        <i class="fa-regular fa-envelope"></i>
+        <div>
+          <strong>Email</strong>
+          <div>info@Artbyleyla.com</div>
+        </div>
+      </div>
+      <div class="contact-pill">
+        <i class="fa-regular fa-clock"></i>
+        <div>
+          <strong>Hours</strong>
+          <div>Mon - Sat: 8:00 AM - 7:00 PM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-wrapper" id="contact-form">
+    <div class="contact-card">
+      <h2>Send a Message</h2>
+      <p>Tell us what you need and we’ll reach out with availability, pricing, or product suggestions.</p>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <input type="text" id="contactName" placeholder="Full name" required>
+          <input type="tel" id="contactPhone" placeholder="Phone number" required>
+        </div>
+        <div class="form-row">
+          <input type="email" id="contactEmail" placeholder="Email address" required>
+          <select id="contactService" required>
+            <option value="">Service type</option>
+            <option value="Henna Designs">Henna Designs</option>
+            <option value="Bridal Package">Bridal Package</option>
+            <option value="Salon Services">Salon Services</option>
+            <option value="Henna Classes">Henna Classes</option>
+            <option value="Skincare Guidance">Skincare Guidance</option>
+            <option value="Perfumes & Accessories">Perfumes & Accessories</option>
+            <option value="Products Inquiry">Products Inquiry</option>
+          </select>
+        </div>
+        <textarea id="contactMessage" placeholder="Share your date, time, and details..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <div class="contact-details">
+      <div class="detail-box">
+        <h4>Visit Our Studio</h4>
+        <div class="detail-list">
+          <span><i class="fa-solid fa-location-dot"></i> Art By Leyla, Nakuru</span>
+          <span><i class="fa-solid fa-map"></i> Near Westside Mall</span>
+          <span><i class="fa-solid fa-car"></i> Free parking available</span>
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <h4>Booking Notes</h4>
+        <div class="detail-list">
+          <span><i class="fa-solid fa-check"></i> Bridal slots fill fast</span>
+          <span><i class="fa-solid fa-check"></i> Same-day bookings accepted</span>
+          <span><i class="fa-solid fa-check"></i> Group bookings available</span>
+        </div>
+      </div>
+
+      <div class="contact-map">
+        <iframe
+          title="Art By Leyla Location"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Nakuru%2C%20Kenya&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="location-hours">
+    <div class="location-card">
+      <h3>Location</h3>
+      <p>We’re based in Nakuru and easy to reach from town, Westside Mall, and nearby estates.</p>
+      <div class="tips-card" style="margin-top:16px;">
+        <h4>Getting Here</h4>
+        <div class="tips-list">
+          <span><i class="fa-solid fa-route"></i> Share your location on WhatsApp for quick directions.</span>
+          <span><i class="fa-solid fa-car"></i> Free parking available nearby.</span>
+          <span><i class="fa-solid fa-motorcycle"></i> Boda-boda friendly pickup point.</span>
+        </div>
+      </div>
+    </div>
+    <div class="hours-card">
+      <h3>Working Hours</h3>
+      <div class="hours-list">
+        <div class="hours-row"><span>Monday</span><span>8:00 AM - 7:00 PM</span></div>
+        <div class="hours-row"><span>Tuesday</span><span>8:00 AM - 7:00 PM</span></div>
+        <div class="hours-row"><span>Wednesday</span><span>8:00 AM - 7:00 PM</span></div>
+        <div class="hours-row"><span>Thursday</span><span>8:00 AM - 7:00 PM</span></div>
+        <div class="hours-row"><span>Friday</span><span>8:00 AM - 7:00 PM</span></div>
+        <div class="hours-row"><span>Saturday</span><span>8:00 AM - 7:00 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+      </div>
+      <p style="margin-top:12px;color:var(--color-text-light);font-size:0.95rem;">Bridal slots available on request.</p>
+    </div>
+  </section>
+
+  <section class="contact-faq">
+    <div class="gallery-header">
+      <h2>Quick Questions</h2>
+      <p>Here are a few helpful answers before you visit.</p>
+    </div>
+    <div class="contact-faq-grid">
+      <div class="faq-card">
+        <h4>How early should I book bridal henna?</h4>
+        <p>At least 2 to 4 weeks before your wedding date is best for premium slots.</p>
+      </div>
+      <div class="faq-card">
+        <h4>Do you offer home services?</h4>
+        <p>Yes, for bridal or group bookings within Nakuru. Travel fees apply.</p>
+      </div>
+      <div class="faq-card">
+        <h4>Can I buy products without an appointment?</h4>
+        <p>Yes. Walk in anytime during opening hours for perfumes and skincare.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-container">
+      <div class="cta-content">
+        <div class="cta-badge">Ready to Book?</div>
+        <h2>Talk to Leyla Today</h2>
+        <p>We respond quickly for bookings, prices, and event availability.</p>
+        <div class="cta-buttons">
+          <a href="https://wa.me/254712345678" class="cta-btn primary">Chat on WhatsApp</a>
+          <a href="tel:+254712345678" class="cta-btn secondary">Call Now</a>
+        </div>
+      </div>
+      <div class="cta-image">
+        <img src="Resources/Images/Hennah/pexels-firman-dasmir-2147891286-30370332.jpg" alt="Henna design">
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer">
+    <div class="footer-column">
+      <h3>About Our Company</h3>
+      <p>
+        Art by Leyla is a beauty spot in Nakuru offering henna design, salon services,
+        training classes, and quality products for ladies.
+      </p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about page.html">About</a>
+        <a href="services page.html">Services</a>
+        <a href="products page.html">Products</a>
+        <a href="eventpage3.html">Events</a>
+        <a href="contact us page.html">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Contact Info</h3>
+      <div class="footer-contact">
+        <p><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</p>
+        <p><i class="fa-solid fa-phone"></i> +254 712 345 678</p>
+        <p><i class="fa-regular fa-envelope"></i> info@Artbyleyla.com</p>
+        <p><i class="fa-regular fa-clock"></i> Mon - Sat: 8:00 AM - 7:00 PM</p>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Subscribe</h3>
+      <p>Stay updated with our latest news, projects, and offers.</p>
+      <div class="footer-subscribe">
+        <input type="email" placeholder="Enter your email" required>
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    &copy; <span id="year"></span> Art by Leyla. All Rights Reserved.
+  </div>
+
+  <script nomodule src="Library/js/ionicons.esm.js"></script>
+  <script nomodule src="Library/js/ionicons.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const dropdowns = document.querySelectorAll(".dropdown");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      const isOpen = navLinks.classList.contains("active");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    dropdowns.forEach((drop) => {
+      drop.addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          drop.classList.toggle("active");
+        }
+      });
+    });
+  </script>
+
+  <script>
+    const WHATSAPP_NUMBER = '254701521112';
+    const contactForm = document.getElementById('contactForm');
+    const contactService = document.getElementById('contactService');
+
+    const params = new URLSearchParams(window.location.search);
+    const preselectedService = params.get('service');
+    if (preselectedService) {
+      const match = Array.from(contactService.options).find(
+        (opt) => opt.value.toLowerCase() === preselectedService.toLowerCase()
+      );
+      if (match) contactService.value = match.value;
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('contactName').value.trim();
+      const phone = document.getElementById('contactPhone').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const service = contactService.value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+
+      const text = [
+        'New Booking Request',
+        '',
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Service: ${service}`,
+        '',
+        `Message: ${message}`
+      ].join('\n');
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(whatsappUrl, '_blank');
+      contactForm.reset();
+      contactService.value = preselectedService || '';
+    });
+  </script>
+
+  <script src='Js/Script.js'></script>
+</body>
+</html>

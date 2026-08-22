@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Html structure</title>
+<link rel="stylesheet" href="../Css colors/Styles.css">
+<style>
+.cta-section {
+background: var(--gradient-hero);
+color: var(--btn-text);
+padding: 80px 20px;
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+overflow: hidden;
+}
+.cta-section::before,
+.cta-section::after {
+content: "";
+position: absolute;
+width: 420px;
+height: 420px;
+background: radial-gradient(circle, rgba(255, 255, 255, 0.35), transparent 70%);
+top: -180px;
+right: -140px;
+pointer-events: none;
+}
+.cta-section::after {
+top: auto;
+bottom: -180px;
+left: -140px;
+right: auto;
+}
+
+.cta-container {
+background: rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(255, 255, 255, 0.18);
+border-radius: 24px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+max-width: 1200px;
+width: 100%;
+flex-wrap: wrap;
+gap: 40px;
+padding: 48px;
+box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.cta-content {
+flex: 1 1 450px;
+}
+.cta-badge {
+display: inline-block;
+padding: 6px 12px;
+border-radius: 999px;
+font-size: 0.85rem;
+letter-spacing: 0.4px;
+text-transform: uppercase;
+background: rgba(255, 255, 255, 0.2);
+margin-bottom: 18px;
+}
+
+.cta-content h2 {
+font-size: 2.6rem;
+font-weight: 700;
+margin-bottom: 15px;
+line-height: 1.15;
+}
+
+.cta-content p {
+font-size: 1.1rem;
+line-height: 1.6;
+margin-bottom: 25px;
+color: rgba(255, 255, 255, 0.85);
+}
+.cta-note {
+font-size: 0.95rem;
+color: rgba(255, 255, 255, 0.8);
+margin-top: 12px;
+}
+
+.cta-buttons {
+display: flex;
+gap: 15px;
+flex-wrap: wrap;
+}
+
+.cta-btn {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 8px;
+font-weight: 600;
+text-decoration: none;
+transition: var(--transition);
+box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+.cta-btn.primary {
+background: var(--btn-text);
+color: var(--color-primary-dark);
+}
+
+.cta-btn.primary:hover {
+transform: translateY(-2px);
+background: #ffffff;
+}
+
+.cta-btn.secondary {
+background: transparent;
+border: 2px solid var(--btn-text);
+color: var(--btn-text);
+}
+
+.cta-btn.secondary:hover {
+background: rgba(255, 255, 255, 0.15);
+transform: translateY(-2px);
+}
+
+.cta-image {
+flex: 1 1 400px;
+text-align: center;
+}
+
+.cta-image img {
+max-width: 100%;
+height: auto;
+border-radius: 16px;
+box-shadow: 0 8px 24px var(--card-shadow);
+transition: transform 0.3s ease;
+}
+
+.cta-image img:hover {
+transform: scale(1.03) rotate(-0.5deg);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+.cta-container {
+flex-direction: column;
+text-align: center;
+padding: 36px 28px;
+}
+
+.cta-content h2 {
+font-size: 2rem;
+}
+
+.cta-buttons {
+justify-content: center;
+}
+}
+
+
+</style>
+</head>
+<body>
+
+  <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+
+    <section class="cta-section">
+  <div class="cta-container">
+    <div class="cta-content">
+      <div class="cta-badge">Adventure Awaits</div>
+      <h2><span id="cta-typed"></span></h2>
+      <p>Plan your next unforgettable escape with curated routes, seamless bookings, and support at every step.</p>
+      <div class="cta-buttons">
+        <a href="#book" class="cta-btn primary">Book Now</a>
+        <a href="#contact" class="cta-btn secondary">Talk to Us</a>
+      </div>
+      <div class="cta-note">Limited slots this season. Reserve your spot today.</div>
+    </div>
+    <div class="cta-image">
+      <img src="../Images/African/img1.jpg" alt="Travel experience">
+    </div>
+  </div>
+</section>
+
+
+
+
+<script src="../Library/js/typed.min.js"></script>
+<script>
+new Typed("#cta-typed", {
+  strings: [
+    "Ready to Start Your Journey?",
+    "Book Your Next Escape Today",
+    "Adventure Starts Right Here"
+  ],
+  typeSpeed: 55,
+  backSpeed: 28,
+  backDelay: 1800,
+  startDelay: 300,
+  loop: true,
+  smartBackspace: true,
+  showCursor: true,
+  cursorChar: "|"
+});
+</script>
+<script src='../Js/Script.js'></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  
+
+:root {
+  /* ========= LIGHT THEME ========= */
+  /* Base Colors */
+  --color-bg: #f9fafb;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-text-light: #4b5563;
+
+  /* Primary Brand Colors */
+  --color-primary: #2563eb; /* Blue 600 */
+  --color-primary-light: #60a5fa; /* Blue 400 */
+  --color-primary-dark: #1e40af; /* Blue 800 */
+
+  /* Secondary Accent */
+  --color-secondary: #10b981; /* Emerald 500 */
+  --color-secondary-light: #6ee7b7;
+  --color-secondary-dark: #047857;
+
+  /* ====== GRADIENTS ====== */
+  --gradient-hero: linear-gradient(135deg, #2563eb, #60a5fa);
+  --gradient-button: linear-gradient(135deg, #2563eb, #3b82f6);
+  --gradient-accent: linear-gradient(135deg, #f97316, #fb923c);
+
+  /* ====== FEEDBACK COLORS ====== */
+  --color-success: #16a34a; /* Green */
+  --color-warning: #f59e0b; /* Amber */
+  --color-danger: #dc2626; /* Red */
+  --color-info: #0ea5e9; /* Cyan */
+
+  /* Gradient Backgrounds */
+  --gradient-primary: linear-gradient(135deg, #2563eb, #60a5fa);
+  --gradient-secondary: linear-gradient(135deg, #10b981, #6ee7b7);
+  --gradient-accent: linear-gradient(135deg, #6366f1, #3b82f6);
+
+  /* Header & Footer */
+  --color-header-bg: #ffffff;
+  --color-footer-bg: #f3f4f6;
+  --color-border: #e5e7eb;
+
+  /* ====== UI SURFACES ====== */
+  --color-header-bg: #f9fafb;
+  --color-footer-bg: #111827;
+  --color-footer-text: #e5e7eb;
+  --color-card-bg: #ffffff;
+  --color-border: #e5e7eb;
+
+  /* Buttons */
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-hover: var(--color-primary-dark);
+  --btn-secondary-bg: var(--color-secondary);
+  --btn-secondary-hover: var(--color-secondary-dark);
+  --btn-text: #ffffff;
+
+
+  /* ====== SHADOWS ====== */
+  --shadow-sm: 0 1px 3px rgba(255, 255, 255, 0.1);
+  --shadow-md: 0 4px 6px rgba(255, 255, 255, 0.1);
+  --shadow-lg: 0 10px 20px rgba(255, 255, 255, 0.1);
+
+
+  /* Cards & Sections */
+  --card-bg: var(--color-surface);
+  --card-shadow: rgba(0, 0, 0, 0.08);
+  --section-alt-bg: #f3f4f6;
+
+  /* ====== TRANSITIONS ====== */
+  --transition: all 0.3s ease;
+
+}
+
+[data-theme="dark"] {
+  /* ========= DARK THEME ========= */
+  /* Base Colors */
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #f1f5f9;
+  --color-text-light: #cbd5e1;
+
+  /* Primary Brand Colors */
+  --color-primary: #3b82f6; /* Blue 500 */
+  --color-primary-light: #60a5fa;
+  --color-primary-dark: #1d4ed8;
+
+  /* Secondary Accent */
+  --color-secondary: #34d399; /* Emerald 400 */
+  --color-secondary-light: #6ee7b7;
+  --color-secondary-dark: #059669;
+
+  /* Gradient Backgrounds */
+  --gradient-primary: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  --gradient-secondary: linear-gradient(135deg, #065f46, #34d399);
+  --gradient-accent: linear-gradient(135deg, #4f46e5, #6366f1);
+
+
+  /* Header & Footer */
+  --color-header-bg: #1e293b;
+  --color-footer-bg: #111827;
+  --color-border: #334155;
+
+   /* ====== UI SURFACES ====== */
+  --color-header-bg: #1e293b;
+  --color-footer-bg: #0f172a;
+  --color-footer-text: #cbd5e1;
+  --color-card-bg: #1e293b;
+  --color-border: #334155;
+
+   /* ====== FEEDBACK COLORS ====== */
+  --color-success: #22c55e;
+  --color-warning: #fbbf24;
+  --color-danger: #ef4444;
+  --color-info: #38bdf8;
+
+
+  /* Buttons */
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-hover: var(--color-primary-dark);
+  --btn-secondary-bg: var(--color-secondary);
+  --btn-secondary-hover: var(--color-secondary-dark);
+  --btn-text: #ffffff;
+
+  /* ====== GRADIENTS ====== */
+  --gradient-hero: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  --gradient-button: linear-gradient(135deg, #2563eb, #1d4ed8);
+  --gradient-accent: linear-gradient(135deg, #f59e0b, #fbbf24);
+
+  /* ====== SHADOWS ====== */
+  --shadow-sm: 0 1px 3px rgba(255, 255, 255, 0.1);
+  --shadow-md: 0 4px 6px rgba(255, 255, 255, 0.1);
+  --shadow-lg: 0 10px 20px rgba(255, 255, 255, 0.1);
+
+  /* Cards & Sections */
+  --card-bg: #1e293b;
+  --card-shadow: rgba(255, 255, 255, 0.05);
+  --section-alt-bg: #111827;
+
+  /* ====== TRANSITIONS ====== */
+  --transition: all 0.3s ease;
+}
+
+
+
+  
+/* Smooth transitions between themes */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Poppins", sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+
+.theme-toggle {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--gradient-accent);
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.3rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+}
