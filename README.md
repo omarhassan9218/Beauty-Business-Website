@@ -2,6 +2,8 @@
 
 A responsive, multi-page beauty-business website presenting henna artistry, bridal packages, salon care, beauty products, training classes, events, and contact options in a polished, mobile-friendly experience.
 
+**Live demo:** [Open the website](https://beauty-business-website.onrender.com/)
+
 The project is built with plain HTML, CSS, and JavaScript, so it can be hosted as a static website without a build step or server-side application.
 
 ## Highlights
@@ -14,6 +16,18 @@ The project is built with plain HTML, CSS, and JavaScript, so it can be hosted a
 - Light/dark theme toggle and scroll-to-top control.
 - Animated counters, reveal effects, typed call-to-action copy, and carousels.
 - Accessibility-minded details such as alt text, semantic sections, a skip link, and labelled controls.
+
+## Homepage Features
+
+| Area | Included functionality |
+| --- | --- |
+| Navigation | Responsive menu, skip-to-content link, page navigation, floating cart shortcut, and scroll-to-top button. |
+| Appearance | Theme toggle, custom typography, responsive layouts, local icon fonts, and animation effects. |
+| Hero | Multi-slide hero carousel with previous/next controls, dot navigation, and deferred background-image loading. |
+| Services | Service cards, introductory pricing, booking calls to action, and links to the detailed services page. |
+| Products | Featured product cards, product-detail modal, add-to-cart controls, and a cart-item counter. |
+| Social proof | Image gallery, animated experience counters, client testimonials, and testimonial carousel controls. |
+| Engagement | Rotating call-to-action text, FAQ accordions, booking form, phone and WhatsApp links, newsletter field, and event cards. |
 
 ## Pages
 
@@ -87,7 +101,7 @@ Then open `http://localhost:8000/` in your browser. Press `Ctrl+C` in the termin
 
 ## Cart Behavior
 
-The product cart is a front-end demonstration. Items and quantities are stored in the visitor's browser using `localStorage` under the key `scyber_cart`.
+The product cart is a front-end demonstration. Items and quantities are stored in the visitor's browser using `localStorage`.
 
 - Cart contents remain available in the same browser until cleared.
 - The checkout flow does not connect to payment processing or a database.
@@ -99,7 +113,7 @@ To connect this site to real ordering, payments, inventory, or booking records, 
 
 Before publishing, review the business-specific content in the HTML files, especially:
 
-- Contact number, WhatsApp URL, email address, operating hours, and location.
+- Contact number, WhatsApp URL, email address, operating hours, and other business details.
 - Social media links in the footer, which are currently placeholder links.
 - Service descriptions, prices, available products, testimonials, and event dates.
 - Brand logo and images in `Resources/Images/`.
