@@ -4,6 +4,10 @@ A responsive, multi-page beauty-business website presenting henna artistry, brid
 
 The project is built with plain HTML, CSS, and JavaScript, so it can be hosted as a static website without a build step or server-side application.
 
+## View the Website
+
+[Visit the live website](https://omadocstech.github.io/Beauty-Business-Website/)
+
 ## Highlights
 
 - Responsive homepage with a rotating hero carousel and mobile navigation.
