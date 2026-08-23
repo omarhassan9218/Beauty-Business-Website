@@ -2,8 +2,6 @@
 
 A responsive, multi-page beauty-business website presenting henna artistry, bridal packages, salon care, beauty products, training classes, events, and contact options in a polished, mobile-friendly experience.
 
-**Live demo:** [Open the website](https://beauty-business-website.onrender.com/)
-
 The project is built with plain HTML, CSS, and JavaScript, so it can be hosted as a static website without a build step or server-side application.
 
 ## Highlights
@@ -19,29 +17,29 @@ The project is built with plain HTML, CSS, and JavaScript, so it can be hosted a
 
 ## Homepage Features
 
-| Area | Included functionality |
-| --- | --- |
-| Navigation | Responsive menu, skip-to-content link, page navigation, floating cart shortcut, and scroll-to-top button. |
-| Appearance | Theme toggle, custom typography, responsive layouts, local icon fonts, and animation effects. |
-| Hero | Multi-slide hero carousel with previous/next controls, dot navigation, and deferred background-image loading. |
-| Services | Service cards, introductory pricing, booking calls to action, and links to the detailed services page. |
-| Products | Featured product cards, product-detail modal, add-to-cart controls, and a cart-item counter. |
-| Social proof | Image gallery, animated experience counters, client testimonials, and testimonial carousel controls. |
-| Engagement | Rotating call-to-action text, FAQ accordions, booking form, phone and WhatsApp links, newsletter field, and event cards. |
+| Area         | Included functionality                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Navigation   | Responsive menu, skip-to-content link, page navigation, floating cart shortcut, and scroll-to-top button.                |
+| Appearance   | Theme toggle, custom typography, responsive layouts, local icon fonts, and animation effects.                            |
+| Hero         | Multi-slide hero carousel with previous/next controls, dot navigation, and deferred background-image loading.            |
+| Services     | Service cards, introductory pricing, booking calls to action, and links to the detailed services page.                   |
+| Products     | Featured product cards, product-detail modal, add-to-cart controls, and a cart-item counter.                             |
+| Social proof | Image gallery, animated experience counters, client testimonials, and testimonial carousel controls.                     |
+| Engagement   | Rotating call-to-action text, FAQ accordions, booking form, phone and WhatsApp links, newsletter field, and event cards. |
 
 ## Pages
 
-| Page | Purpose |
-| --- | --- |
-| `index.html` | Homepage with the primary service, product, booking, gallery, event, and testimonial content. |
-| `about page.html` | Business story, mission, team, and client-focused information. |
-| `services page.html` | Full service offering and booking pathways. |
-| `products page.html` | Beauty product catalogue. |
-| `cart.html` | Shopping-cart view for products added in the browser. |
-| `checkout.html` | Checkout interface. |
-| `eventpage3.html` | Event information. |
-| `gallery page.html` | Henna and beauty work gallery. |
-| `contact us page.html` | Contact and booking form. |
+| Page                   | Purpose                                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| `index.html`           | Homepage with the primary service, product, booking, gallery, event, and testimonial content. |
+| `about page.html`      | Business story, mission, team, and client-focused information.                                |
+| `services page.html`   | Full service offering and booking pathways.                                                   |
+| `products page.html`   | Beauty product catalogue.                                                                     |
+| `cart.html`            | Shopping-cart view for products added in the browser.                                         |
+| `checkout.html`        | Checkout interface.                                                                           |
+| `eventpage3.html`      | Event information.                                                                            |
+| `gallery page.html`    | Henna and beauty work gallery.                                                                |
+| `contact us page.html` | Contact and booking form.                                                                     |
 
 The root also contains several component and prototype HTML files, such as `Services section.html`, `Footer2.html`, and `Product section advanced.html`. These are useful as reusable design references but are not required to open the main site.
 
@@ -143,6 +141,7 @@ The site is intended for current versions of Chrome, Edge, Firefox, Safari, and 
 
 The project uses local copies of Font Awesome, Animate.css, WOW.js, and Typed.js. Image filenames indicate that many visual assets originate from Unsplash or Pexels; verify the licence and attribution requirements for every image before commercial publication.
 
-## License
+## Developer
 
-No license file is currently included. Add a `LICENSE` file before making the repository available for reuse by others.
+- **Name:** Omar
+- **Email:** [hassanomar9218@gmail.com](mailto:hassanomar9218@gmail.com)
