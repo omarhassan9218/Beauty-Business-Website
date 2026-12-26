@@ -6,7 +6,7 @@ The project is built with plain HTML, CSS, and JavaScript, so it can be hosted a
 
 ## View the Website
 
-[Visit the live website](https://omadocstech.github.io/Beauty-Business-Website/)
+[Visit the live website](https://omarhassan9218.github.io/Beauty-Business-Website/)
 
 ## Highlights
 
